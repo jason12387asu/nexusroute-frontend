@@ -375,10 +375,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       const modelCatalog = {
+        'openai/gpt-6.3-astra': { name: 'GPT-6.3 Astra', provider: 'OpenAI', inPrice: '¥57.60', outPrice: '¥288.00', ctx: '1,050,000 Tokens', tps: '92 tok/s' },
+        'anthropic/claude-fable-5.2': { name: 'Claude Fable 5.2', provider: 'Anthropic', inPrice: '¥57.60', outPrice: '¥288.00', ctx: '1,000,000 Tokens', tps: '88 tok/s' },
+        'google/gemini-4-neon': { name: 'Gemini 4 Neon', provider: 'Google', inPrice: '¥21.60', outPrice: '¥108.00', ctx: '1,000,000 Tokens', tps: '150 tok/s' },
+        'openai/gpt-6.2-sol': { name: 'GPT-6.2 Sol', provider: 'OpenAI', inPrice: '¥14.40', outPrice: '¥72.00', ctx: '1,000,000 Tokens', tps: '138 tok/s' },
         'anthropic/claude-opus-5.5': { name: 'Claude Opus 5.5', provider: 'Anthropic', inPrice: '¥28.80', outPrice: '¥144.00', ctx: '1,000,000 Tokens', tps: '98 tok/s' },
-        'deepseek/deepseek-v4.1-flash': { name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', inPrice: '¥2.00', outPrice: '¥8.00', ctx: '1,000,000 Tokens', tps: '184 tok/s' },
-        'openai/gpt-6.3-astra': { name: 'GPT-6.3 Astra', provider: 'OpenAI', inPrice: '¥57.60', outPrice: '¥288.00', ctx: '1,050,000 Tokens', tps: '126 tok/s' },
-        'google/gemini-4-neon': { name: 'Gemini 4 Neon', provider: 'Google', inPrice: '¥21.60', outPrice: '¥108.00', ctx: '1,000,000 Tokens', tps: '142 tok/s' }
+        'google/gemini-4-carbon': { name: 'Gemini 4 Carbon', provider: 'Google', inPrice: '¥28.80', outPrice: '¥144.00', ctx: '1,000,000 Tokens', tps: '132 tok/s' },
+        'anthropic/claude-sonnet-5.5': { name: 'Claude Sonnet 5.5', provider: 'Anthropic', inPrice: '¥14.40', outPrice: '¥72.00', ctx: '1,000,000 Tokens', tps: '152 tok/s' },
+        'xai/grok-4.7': { name: 'Grok 4.7', provider: 'xAI', inPrice: '¥14.40', outPrice: '¥43.20', ctx: '2,000,000 Tokens', tps: '145 tok/s' },
+        'qwen/qwen4-max': { name: 'Qwen4 Max', provider: 'Alibaba', inPrice: '¥10.80', outPrice: '¥32.40', ctx: '1,000,000 Tokens', tps: '128 tok/s' },
+        'deepseek/deepseek-v4.1-flash': { name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', inPrice: '¥2.00', outPrice: '¥8.00', ctx: '1,000,000 Tokens', tps: '196 tok/s' },
+        'google/gemini-4-hydrogen': { name: 'Gemini 4 Hydrogen', provider: 'Google', inPrice: '¥10.80', outPrice: '¥54.00', ctx: '1,000,000 Tokens', tps: '176 tok/s' },
+        'zhipu/glm-5.4': { name: 'GLM-5.4', provider: 'Zhipu', inPrice: '¥7.20', outPrice: '¥28.80', ctx: '1,000,000 Tokens', tps: '140 tok/s' },
+        'moonshotai/kimi-k3.1-pro': { name: 'Kimi K3.1 Pro', provider: 'Moonshot', inPrice: '¥13.00', outPrice: '¥68.00', ctx: '1,000,000 Tokens', tps: '118 tok/s' },
+        'minimax/minimax-m4': { name: 'MiniMax M4', provider: 'MiniMax', inPrice: '¥5.00', outPrice: '¥20.00', ctx: '1,000,000 Tokens', tps: '165 tok/s' },
+        'bytedance/doubao-seed-2.1-pro': { name: '豆包 Seed 2.1 Pro', provider: 'ByteDance', inPrice: '¥6.00', outPrice: '¥30.00', ctx: '1,000,000 Tokens', tps: '172 tok/s' },
+        'stepfun/step-5': { name: 'Step 5', provider: 'StepFun', inPrice: '¥7.00', outPrice: '¥20.00', ctx: '1,000,000 Tokens', tps: '158 tok/s' },
+        'tencent/hunyuan-hy4': { name: '腾讯混元 Hy4', provider: 'Tencent', inPrice: '¥6.00', outPrice: '¥18.00', ctx: '1,000,000 Tokens', tps: '168 tok/s' },
+        'baidu/ernie-5.1': { name: '文心 ERNIE 5.1', provider: 'Baidu', inPrice: '¥4.00', outPrice: '¥18.00', ctx: '128,000 Tokens', tps: '142 tok/s' }
       };
 
       const params = new URLSearchParams(window.location.search);
@@ -406,7 +420,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
 
-      const heroIcons = { 'OpenAI': 'https://openai.com/favicon.ico', 'Anthropic': 'https://cdn.simpleicons.org/anthropic', 'Google': 'https://cdn.simpleicons.org/googlegemini', 'DeepSeek': 'https://cdn.simpleicons.org/deepseek', 'Alibaba': 'https://cdn.simpleicons.org/qwen', 'xAI': 'https://cdn.simpleicons.org/x', 'Zhipu': 'https://www.google.com/s2/favicons?domain=zhipuai.cn&sz=64' };
+      const heroIcons = { 'OpenAI': 'https://openai.com/favicon.ico', 'Anthropic': 'https://cdn.simpleicons.org/anthropic', 'Google': 'https://cdn.simpleicons.org/googlegemini', 'DeepSeek': 'https://cdn.simpleicons.org/deepseek', 'Alibaba': 'https://cdn.simpleicons.org/qwen', 'xAI': 'https://cdn.simpleicons.org/x', 'Zhipu': 'https://www.google.com/s2/favicons?domain=zhipuai.cn&sz=64', 'Moonshot': 'https://cdn.simpleicons.org/kimi', 'MiniMax': 'https://cdn.simpleicons.org/minimax', 'ByteDance': 'https://cdn.simpleicons.org/bytedance', 'StepFun': 'https://www.google.com/s2/favicons?domain=stepfun.com&sz=64', 'Tencent': 'https://www.google.com/s2/favicons?domain=tencent.com&sz=64', 'Baidu': 'https://cdn.simpleicons.org/baidu' };
       const heroIconEl = document.getElementById('model-hero-icon');
       if (heroIconEl && heroIcons[activeModel.provider]) heroIconEl.innerHTML = `<img src="${heroIcons[activeModel.provider]}" alt="${activeModel.provider} 官方图标" width="28" height="28">`;
       const canvas = document.getElementById('benchmark-canvas');
