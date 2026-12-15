@@ -219,11 +219,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
         <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
           <span class="font-label text-label-sm text-on-surface-variant">输入价格</span>
-          <span class="font-title text-title-lg text-on-surface">¥21.60 <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span></span>
+          <span class="font-title text-title-lg text-on-surface">¥28.80 <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span></span>
         </div>
         <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
           <span class="font-label text-label-sm text-on-surface-variant">输出价格</span>
-          <span class="font-title text-title-lg text-on-surface">¥108.00 <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span></span>
+          <span class="font-title text-title-lg text-on-surface">¥144.00 <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span></span>
         </div>
         <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
           <span class="font-label text-label-sm text-on-surface-variant">上下文窗口</span>
@@ -375,10 +375,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       const modelCatalog = {
-        'anthropic/claude-opus-5.5': { name: 'Claude Opus 5.5', provider: 'Anthropic', inPrice: '¥21.60', outPrice: '¥108.00', ctx: '200,000 Tokens', tps: '98 tok/s' },
-        'deepseek/deepseek-v4.1-flash': { name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', inPrice: '¥1.00', outPrice: '¥2.00', ctx: '128,000 Tokens', tps: '184 tok/s' },
-        'openai/gpt-6.3-astra': { name: 'GPT-6.3 Astra', provider: 'OpenAI', inPrice: '¥18.00', outPrice: '¥72.00', ctx: '256,000 Tokens', tps: '126 tok/s' },
-        'google/gemini-4-neon': { name: 'Gemini 4 Neon', provider: 'Google', inPrice: '¥9.00', outPrice: '¥36.00', ctx: '1,000,000 Tokens', tps: '142 tok/s' }
+        'anthropic/claude-opus-5.5': { name: 'Claude Opus 5.5', provider: 'Anthropic', inPrice: '¥28.80', outPrice: '¥144.00', ctx: '1,000,000 Tokens', tps: '98 tok/s' },
+        'deepseek/deepseek-v4.1-flash': { name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', inPrice: '¥2.00', outPrice: '¥8.00', ctx: '1,000,000 Tokens', tps: '184 tok/s' },
+        'openai/gpt-6.3-astra': { name: 'GPT-6.3 Astra', provider: 'OpenAI', inPrice: '¥57.60', outPrice: '¥288.00', ctx: '1,050,000 Tokens', tps: '126 tok/s' },
+        'google/gemini-4-neon': { name: 'Gemini 4 Neon', provider: 'Google', inPrice: '¥21.60', outPrice: '¥108.00', ctx: '1,000,000 Tokens', tps: '142 tok/s' }
       };
 
       const params = new URLSearchParams(window.location.search);
