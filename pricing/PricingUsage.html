@@ -136,14 +136,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="../models/ModelsCatalog.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">
           <span data-design-text-token="label-lg">模型广场</span>
         </a>
-        <a href="../playground/InteractivePlayground.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">
-          <span data-design-text-token="label-lg">对比实验室</span>
-        </a>
-        <a href="../model-detail/ModelDetail.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">
-          <span data-design-text-token="label-lg">模型详情</span>
-        </a>
         <a href="../api-keys/ApiKeysBilling.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">
-          <span data-design-text-token="label-lg">API 密钥与账单</span>
+          <span data-design-text-token="label-lg">控制台</span>
         </a>
         <a href="PricingUsage.html" aria-current="page" class="font-label text-label-lg text-on-primary-container">
           <span data-design-text-token="label-lg">充值与按量计费</span>
@@ -163,9 +157,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <nav id="mobile-nav-drawer" hidden aria-label="移动端导航" class="lg:hidden border-t border-outline-variant bg-surface px-page-margin py-3 flex flex-col gap-1">
       <a href="../home/NexusRouteHome.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">首页</a>
       <a href="../models/ModelsCatalog.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">模型广场</a>
-      <a href="../playground/InteractivePlayground.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">对比实验室</a>
-      <a href="../model-detail/ModelDetail.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">模型详情</a>
-      <a href="../api-keys/ApiKeysBilling.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">API 密钥与账单</a>
+      <a href="../api-keys/ApiKeysBilling.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">控制台</a>
       <a href="PricingUsage.html" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg">充值与按量计费</a>
     </nav>
   </header>
@@ -185,7 +177,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <a href="../api-keys/ApiKeysBilling.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-lg text-on-surface hover:bg-surface-container-low transition-colors shrink-0">
           <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">receipt_long</span>
-          <span>前往 API 密钥与账单</span>
+          <span>前往 控制台</span>
         </a>
       </section>
 
@@ -366,8 +358,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h2 class="font-headline text-headline-md text-on-surface">交互式成本估算器（计算）</h2>
             <p class="font-body text-body-md text-on-surface-variant">选择目标模型并输入预估的输入/输出 Token 数量，实时估算人民币成本并横向对比多模型开销。</p>
           </div>
-          <a href="../playground/InteractivePlayground.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline shrink-0">
-            <span>前往对比实验室实测</span>
+          <a href="https://new-api-ethan.onrender.com/register" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline shrink-0">
+            <span>立即开始实测</span>
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
           </a>
         </div>
@@ -411,7 +403,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="flex flex-col gap-6">
         <div>
           <h2 class="font-headline text-headline-md text-on-surface">计费与使用规则说明</h2>
-          <p class="font-body text-body-md text-on-surface-variant">清晰透明的额度消耗、结算周期与自带密钥规则，可在 <a href="../api-keys/ApiKeysBilling.html" class="text-primary hover:underline">API 密钥与账单</a> 中随时管理。</p>
+          <p class="font-body text-body-md text-on-surface-variant">清晰透明的额度消耗、结算周期与自带密钥规则，可在 <a href="../api-keys/ApiKeysBilling.html" class="text-primary hover:underline">控制台</a> 中随时管理。</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -432,7 +424,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2">
             <div class="flex items-center gap-2 text-primary"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">autorenew</span><h3 class="font-title text-title-md text-on-surface">余额自动充值</h3></div>
-            <p class="font-body text-body-md text-on-surface-variant">可在「API 密钥与账单」页面开启自动充值阈值（例如低于 ¥200 时自动补足 ¥500），防止生产业务因余额不足中断。</p>
+            <p class="font-body text-body-md text-on-surface-variant">可在「控制台」页面开启自动充值阈值（例如低于 ¥200 时自动补足 ¥500），防止生产业务因余额不足中断。</p>
           </article>
 
           <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2">
@@ -464,12 +456,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">产品服务</h3>
         <a href="../home/NexusRouteHome.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">首页</a>
         <a href="../models/ModelsCatalog.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">模型广场</a>
-        <a href="../playground/InteractivePlayground.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">模型对比实验室</a>
-        <a href="../model-detail/ModelDetail.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">模型详情</a>
       </div>
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">账单与套餐</h3>
-        <a href="../api-keys/ApiKeysBilling.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">API 密钥与账单</a>
+        <a href="../api-keys/ApiKeysBilling.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">控制台</a>
         <a href="PricingUsage.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">充值与按量计费</a>
       </div>
       <div class="flex flex-col gap-2.5">
