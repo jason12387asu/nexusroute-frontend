@@ -259,7 +259,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="flex items-center gap-4">
                 <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface"><span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>Claude Opus 5.5</span>
-                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-surface-container-high"></span>GPT-6 Luna</span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-surface-container-high"></span>GPT-6.3 Astra</span>
               </div>
             </div>
             <div class="w-full h-56">
@@ -377,8 +377,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const modelCatalog = {
         'anthropic/claude-opus-5.5': { name: 'Claude Opus 5.5', provider: 'Anthropic', inPrice: '¥21.60', outPrice: '¥108.00', ctx: '200,000 Tokens', tps: '98 tok/s' },
         'deepseek/deepseek-v4.1-flash': { name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', inPrice: '¥1.00', outPrice: '¥2.00', ctx: '128,000 Tokens', tps: '184 tok/s' },
-        'openai/gpt-6-luna': { name: 'GPT-6 Luna', provider: 'OpenAI', inPrice: '¥18.00', outPrice: '¥72.00', ctx: '256,000 Tokens', tps: '126 tok/s' },
-        'google/gemini-3.8-pro': { name: 'Gemini 3.8 Pro', provider: 'Google', inPrice: '¥9.00', outPrice: '¥36.00', ctx: '1,000,000 Tokens', tps: '142 tok/s' }
+        'openai/gpt-6.3-astra': { name: 'GPT-6.3 Astra', provider: 'OpenAI', inPrice: '¥18.00', outPrice: '¥72.00', ctx: '256,000 Tokens', tps: '126 tok/s' },
+        'google/gemini-4-neon': { name: 'Gemini 4 Neon', provider: 'Google', inPrice: '¥9.00', outPrice: '¥36.00', ctx: '1,000,000 Tokens', tps: '142 tok/s' }
       };
 
       const params = new URLSearchParams(window.location.search);
