@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>车叔叔 API — API 密钥与账单</title>
+  <title>车叔叔 API — 控制台</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -136,17 +136,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="../models/ModelsCatalog.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">
           <span data-design-text-token="label-lg">模型广场</span>
         </a>
-        <a href="../playground/InteractivePlayground.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">
-          <span data-design-text-token="label-lg">对比实验室</span>
-        </a>
-        <a href="../model-detail/ModelDetail.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">
-          <span data-design-text-token="label-lg">模型详情</span>
-        </a>
         <a href="ApiKeysBilling.html" aria-current="page" class="font-label text-label-lg text-on-primary-container">
-          <span data-design-text-token="label-lg">API 密钥与账单</span>
+          <span data-design-text-token="label-lg">控制台</span>
         </a>
         <a href="../pricing/PricingUsage.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">
-          <span data-design-text-token="label-lg">定价与使用套餐</span>
+          <span data-design-text-token="label-lg">充值</span>
         </a>
       </nav>
 
@@ -163,10 +157,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <nav id="mobile-nav-drawer" hidden aria-label="移动端导航" class="lg:hidden border-t border-outline-variant bg-surface px-page-margin py-3 flex flex-col gap-1">
       <a href="../home/NexusRouteHome.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">首页</a>
       <a href="../models/ModelsCatalog.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">模型广场</a>
-      <a href="../playground/InteractivePlayground.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">对比实验室</a>
-      <a href="../model-detail/ModelDetail.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">模型详情</a>
-      <a href="ApiKeysBilling.html" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg">API 密钥与账单</a>
-      <a href="../pricing/PricingUsage.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">定价与使用套餐</a>
+      <a href="ApiKeysBilling.html" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg">控制台</a>
+      <a href="../pricing/PricingUsage.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">充值</a>
     </nav>
   </header>
 
@@ -177,7 +169,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="flex flex-col gap-2">
           <div class="flex items-center gap-2.5">
-            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">API 密钥与账单</h1>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">控制台</h1>
             <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant"></span>
           </div>
           <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-2xl">管理多环境 API 密钥、设定单密钥月度消费上限、配置自有供应商密钥（BYOK），并查看人民币（¥）账单与充值记录。</p>
@@ -357,13 +349,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">产品服务</h3>
         <a href="../home/NexusRouteHome.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">首页</a>
         <a href="../models/ModelsCatalog.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">模型广场</a>
-        <a href="../playground/InteractivePlayground.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">模型对比实验室</a>
-        <a href="../model-detail/ModelDetail.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">模型详情</a>
       </div>
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">账单与套餐</h3>
-        <a href="ApiKeysBilling.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">API 密钥与账单</a>
-        <a href="../pricing/PricingUsage.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">定价与使用套餐</a>
+        <a href="ApiKeysBilling.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">控制台</a>
+        <a href="../pricing/PricingUsage.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">充值</a>
       </div>
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">平台能力</h3>
