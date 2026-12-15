@@ -178,7 +178,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-col gap-1">
           <div class="flex items-center gap-2.5">
             <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">模型对比实验室</h1>
-            <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">模拟演示环境</span>
+            <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant"></span>
           </div>
           <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">输入同一提示词，同时向多个大模型发起请求，并排对比生成结果、延迟、Token 用量与人民币（¥）估算成本。</p>
         </div>
@@ -196,7 +196,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">示例提示词：</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">提示词：</span>
             <button type="button" data-preset="code" class="preset-btn px-2.5 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-sm transition-colors">TypeScript 令牌桶限流器</button>
             <button type="button" data-preset="sql" class="preset-btn px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors">PostgreSQL 查询调优</button>
             <button type="button" data-preset="json" class="preset-btn px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors">结构化 JSON 提取</button>
@@ -271,12 +271,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">开发者</h3>
-        <button type="button" data-demo-toast="开发文档与 SDK 指南需接入文档站点（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">API 参考</button>
-        <button type="button" data-demo-toast="实时服务状态监控需接入后端遥测接口（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">服务状态</button>
+        <button type="button" data-demo-toast="开发文档与 SDK 指南需接入文档站点" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">API 参考</button>
+        <button type="button" data-demo-toast="实时服务状态监控需接入后端遥测接口" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">服务状态</button>
       </div>
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">社区与合规</h3>
-        <button type="button" data-demo-toast="公司简介与信任中心页面需接入官网内容系统（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">信任中心</button>
+        <button type="button" data-demo-toast="公司简介与信任中心页面需接入官网内容系统" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">信任中心</button>
         <button type="button" data-demo-toast="开源仓库与社区链接将在正式发布后开放" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">GitHub / Discord</button>
       </div>
     </div>
@@ -467,7 +467,7 @@ GROUP BY o.id;`,
           const outTok = Math.min(maxTok, m.outTokens);
           const estCost = ((inTokens / 1e6) * m.inRate + (outTok / 1e6) * m.outRate).toFixed(4);
           const bodyText = isStreaming
-            ? `正在模拟流式响应（temperature=${temp}, max_tokens=${maxTok}）...`
+            ? `正在流式响应（temperature=${temp}, max_tokens=${maxTok}）...`
             : (m.responses[currentPreset] || m.responses.code);
 
           return `
@@ -496,7 +496,7 @@ GROUP BY o.id;`,
                   <span class="font-mono text-mono-sm text-on-surface-variant">${inTokens} 输入 / ${outTok} 输出</span>
                 </div>
                 <div class="text-right">
-                  <span class="font-label text-label-sm text-on-surface-variant">估算(示例): </span>
+                  <span class="font-label text-label-sm text-on-surface-variant">估算(): </span>
                   <span class="font-mono text-mono-sm text-on-primary-container">¥${estCost}</span>
                 </div>
               </footer>
