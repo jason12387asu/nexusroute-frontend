@@ -315,9 +315,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         { name: 'Claude Sonnet 5.5', provider: 'Anthropic', slug: 'anthropic/claude-sonnet-5.5', context: 1000, contextLabel: '1M', inPrice: 14.40, outPrice: 72.00, latency: 0.29, tps: 152, score: 91.8, caps: ['代码生成', '多模态视觉', '工具调用', '高吞吐'] },
         { name: 'Grok 4.7', provider: 'xAI', slug: 'xai/grok-4.7', context: 2000, contextLabel: '2M', inPrice: 14.40, outPrice: 43.20, latency: 0.31, tps: 145, score: 89.5, caps: ['深度推理', '代码生成', '高吞吐'] },
         { name: 'Qwen4 Max', provider: 'Alibaba', slug: 'qwen/qwen4-max', context: 1000, contextLabel: '1M', inPrice: 10.80, outPrice: 32.40, latency: 0.33, tps: 128, score: 90.7, caps: ['深度推理', '代码生成', '工具调用', '多模态视觉'] },
-        { name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', slug: 'deepseek/deepseek-v4.1-flash', context: 1000, contextLabel: '1M', inPrice: 2.16, outPrice: 8.64, latency: 0.22, tps: 196, score: 88.9, caps: ['代码生成', '高吞吐', '工具调用'] },
+        { name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', slug: 'deepseek/deepseek-v4.1-flash', context: 1000, contextLabel: '1M', inPrice: 2.00, outPrice: 8.00, latency: 0.22, tps: 196, score: 88.9, caps: ['代码生成', '高吞吐', '工具调用'] },
         { name: 'Gemini 4 Hydrogen', provider: 'Google', slug: 'google/gemini-4-hydrogen', context: 1000, contextLabel: '1M', inPrice: 10.80, outPrice: 54.00, latency: 0.27, tps: 176, score: 90.2, caps: ['多模态视觉', '高吞吐', '工具调用'] },
-        { name: 'GLM-5.4', provider: 'Zhipu', slug: 'zhipu/glm-5.4', context: 1000, contextLabel: '1M', inPrice: 7.20, outPrice: 28.80, latency: 0.30, tps: 140, score: 89.8, caps: ['深度推理', '代码生成', '工具调用'] }
+        { name: 'GLM-5.4', provider: 'Zhipu', slug: 'zhipu/glm-5.4', context: 1000, contextLabel: '1M', inPrice: 7.20, outPrice: 28.80, latency: 0.30, tps: 140, score: 89.8, caps: ['深度推理', '代码生成', '工具调用'] },
+        { name: 'Kimi K3.1 Pro', provider: 'Moonshot', slug: 'moonshotai/kimi-k3.1-pro', context: 1000, contextLabel: '1M', inPrice: 13.00, outPrice: 68.00, latency: 0.36, tps: 118, score: 91.2, caps: ['深度推理', '代码生成', '工具调用', '多模态视觉'] },
+        { name: 'MiniMax M4', provider: 'MiniMax', slug: 'minimax/minimax-m4', context: 1000, contextLabel: '1M', inPrice: 5.00, outPrice: 20.00, latency: 0.28, tps: 165, score: 90.4, caps: ['多模态视觉', '代码生成', '高吞吐', '工具调用'] },
+        { name: '豆包 Seed 2.1 Pro', provider: 'ByteDance', slug: 'bytedance/doubao-seed-2.1-pro', context: 1000, contextLabel: '1M', inPrice: 6.00, outPrice: 30.00, latency: 0.26, tps: 172, score: 89.6, caps: ['多模态视觉', '高吞吐', '工具调用'] },
+        { name: 'Step 5', provider: 'StepFun', slug: 'stepfun/step-5', context: 1000, contextLabel: '1M', inPrice: 7.00, outPrice: 20.00, latency: 0.29, tps: 158, score: 88.7, caps: ['深度推理', '高吞吐', '工具调用'] },
+        { name: '腾讯混元 Hy4', provider: 'Tencent', slug: 'tencent/hunyuan-hy4', context: 1000, contextLabel: '1M', inPrice: 6.00, outPrice: 18.00, latency: 0.27, tps: 168, score: 88.3, caps: ['多模态视觉', '高吞吐', '工具调用'] },
+        { name: '文心 ERNIE 5.1', provider: 'Baidu', slug: 'baidu/ernie-5.1', context: 128, contextLabel: '128K', inPrice: 4.00, outPrice: 18.00, latency: 0.31, tps: 142, score: 87.5, caps: ['深度推理', '工具调用'] }
       ];
 
       function providerIconSvg(provider) {
@@ -328,7 +334,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           'DeepSeek': 'https://cdn.simpleicons.org/deepseek',
           'Alibaba': 'https://cdn.simpleicons.org/qwen',
           'xAI': 'https://cdn.simpleicons.org/x',
-          'Zhipu': 'https://www.google.com/s2/favicons?domain=zhipuai.cn&sz=64'
+          'Zhipu': 'https://www.google.com/s2/favicons?domain=zhipuai.cn&sz=64',
+          'Moonshot': 'https://cdn.simpleicons.org/kimi',
+          'MiniMax': 'https://cdn.simpleicons.org/minimax',
+          'ByteDance': 'https://cdn.simpleicons.org/bytedance',
+          'StepFun': 'https://www.google.com/s2/favicons?domain=stepfun.com&sz=64',
+          'Tencent': 'https://www.google.com/s2/favicons?domain=tencent.com&sz=64',
+          'Baidu': 'https://cdn.simpleicons.org/baidu'
         };
         const src = icons[provider];
         return src ? `<img src="${src}" alt="${provider} 官方图标" width="20" height="20" loading="lazy">` : '';
