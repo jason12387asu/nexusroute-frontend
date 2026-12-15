@@ -178,9 +178,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-col gap-2">
           <div class="flex flex-wrap items-center gap-2.5">
             <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">定价与使用套餐</h1>
-            <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">演示示例价格（未连接支付）</span>
+            <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant"></span>
           </div>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-2xl">透明的人民币（¥）按量计费与阶梯订阅方案。所有方案均支持单一 API 接入 700+ 模型，随时可在账单中心调整额度或绑定自有密钥。</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-2xl">透明的人民币（¥）按量计费与阶梯订阅方案。所有方案均支持单一 API 接入 主流 模型，随时可在账单中心调整额度或绑定自有密钥。</p>
         </div>
 
         <a href="../api-keys/ApiKeysBilling.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-lg text-on-surface hover:bg-surface-container-low transition-colors shrink-0">
@@ -202,7 +202,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="flex items-baseline gap-1">
                 <span class="font-headline text-headline-md text-on-surface">¥0</span>
-                <span class="font-body text-body-md text-on-surface-variant">/ 月（示例）</span>
+                <span class="font-body text-body-md text-on-surface-variant">/ 月</span>
               </div>
               <p class="font-body text-body-md text-on-surface-variant text-balance">适合个人开发者快速验证提示词与接口连通性。</p>
               <ul class="flex flex-col gap-2.5 pt-2 border-t border-outline-variant font-body text-body-md text-on-surface">
@@ -223,12 +223,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="flex items-baseline gap-1">
                 <span class="font-headline text-headline-md text-on-surface">¥98</span>
-                <span class="font-body text-body-md text-on-surface-variant">/ 月（示例）</span>
+                <span class="font-body text-body-md text-on-surface-variant">/ 月</span>
               </div>
               <p class="font-body text-body-md text-on-surface-variant text-balance">适合中小型应用、独立项目与日常多模型调用。</p>
               <ul class="flex flex-col gap-2.5 pt-2 border-t border-outline-variant font-body text-body-md text-on-surface">
                 <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>包含额度：¥110 推理额度</li>
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>支持模型：全量 700+ 模型</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>支持模型：全量 主流 模型</li>
                 <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>速率限制：120 RPM / 250K TPM</li>
                 <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>上下文上限：最高 256k</li>
               </ul>
@@ -245,7 +245,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="flex items-baseline gap-1">
                 <span class="font-headline text-headline-md text-on-surface">¥398</span>
-                <span class="font-body text-body-md text-on-surface-variant">/ 月（示例）</span>
+                <span class="font-body text-body-md text-on-surface-variant">/ 月</span>
               </div>
               <p class="font-body text-body-md text-on-surface-variant">为高并发生产环境、智能体团队与多路故障转移打造。</p>
               <ul class="flex flex-col gap-2.5 pt-2 border-t border-outline-variant font-body text-body-md text-on-surface">
@@ -266,7 +266,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="flex items-baseline gap-1">
                 <span class="font-headline text-headline-md text-on-surface">¥1,980</span>
-                <span class="font-body text-body-md text-on-surface-variant">/ 月起（示例）</span>
+                <span class="font-body text-body-md text-on-surface-variant">/ 月起</span>
               </div>
               <p class="font-body text-body-md text-on-surface-variant">面向大型组织，提供合规审计、专属 SLA 与区域路由。</p>
               <ul class="flex flex-col gap-2.5 pt-2 border-t border-outline-variant font-body text-body-md text-on-surface">
@@ -286,7 +286,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <table class="w-full text-left border-collapse tabular-nums">
             <thead>
               <tr class="border-b border-outline-variant bg-surface-container-low">
-                <th class="py-3.5 px-6 font-label text-label-sm text-on-surface-variant">套餐能力对比（示例）</th>
+                <th class="py-3.5 px-6 font-label text-label-sm text-on-surface-variant">套餐能力对比</th>
                 <th class="py-3.5 px-4 font-label text-label-sm text-on-surface">免费体验版</th>
                 <th class="py-3.5 px-4 font-label text-label-sm text-on-surface">基础版</th>
                 <th class="py-3.5 px-4 font-label text-label-sm text-primary">专业版</th>
@@ -324,8 +324,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="flex flex-col gap-5">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h2 class="font-headline text-headline-md text-on-surface">主流模型单价明细（示例）</h2>
-            <p class="font-body text-body-md text-on-surface-variant">以下价格为人民币（¥）演示示例数据，非官方实时报价，实际费用以调用时网关结算为准。</p>
+            <h2 class="font-headline text-headline-md text-on-surface">主流模型单价明细</h2>
+            <p class="font-body text-body-md text-on-surface-variant">以下价格为人民币（¥）实际费用以调用时网关结算为准。</p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
             <div class="relative">
@@ -348,8 +348,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <tr class="border-b border-outline-variant bg-surface-container-low">
                 <th class="py-3 px-6 font-label text-label-sm text-on-surface-variant">模型名称</th>
                 <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">供应商</th>
-                <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">输入价格 / 百万 Tokens（示例）</th>
-                <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">输出价格 / 百万 Tokens（示例）</th>
+                <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">输入价格 / 百万 Tokens</th>
+                <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">输出价格 / 百万 Tokens</th>
                 <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">上下文窗口</th>
                 <th class="py-3 px-6 font-label text-label-sm text-on-surface-variant">计费方式</th>
               </tr>
@@ -363,7 +363,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="bg-surface-container-low border border-outline-variant rounded-lg p-6 lg:p-8 flex flex-col gap-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h2 class="font-headline text-headline-md text-on-surface">交互式成本估算器（示例计算）</h2>
+            <h2 class="font-headline text-headline-md text-on-surface">交互式成本估算器（计算）</h2>
             <p class="font-body text-body-md text-on-surface-variant">选择目标模型并输入预估的输入/输出 Token 数量，实时估算人民币成本并横向对比多模型开销。</p>
           </div>
           <a href="../playground/InteractivePlayground.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline shrink-0">
@@ -391,7 +391,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
 
             <div class="pt-3 border-t border-outline-variant flex items-center justify-between tabular-nums">
-              <span class="font-label text-label-lg text-on-surface-variant">主选模型估算费用（示例）</span>
+              <span class="font-label text-label-lg text-on-surface-variant">主选模型估算费用</span>
               <span id="calc-primary-cost" class="font-headline text-headline-md text-primary">¥48.60</span>
             </div>
           </div>
@@ -399,7 +399,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Right Multi-Model Comparison -->
           <div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-4">
             <div class="flex items-center justify-between">
-              <h3 class="font-title text-title-md text-on-surface">同等用量下的多模型成本对比（示例）</h3>
+              <h3 class="font-title text-title-md text-on-surface">同等用量下的多模型成本对比</h3>
               <span class="font-label text-label-sm text-on-surface-variant">按估算总价从低到高</span>
             </div>
             <div id="calc-comparison-list" class="flex flex-col gap-3 tabular-nums"></div>
@@ -480,12 +480,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">开发者</h3>
-        <button type="button" data-demo-toast="开发文档与 SDK 指南需接入文档站点（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">API 参考</button>
-        <button type="button" data-demo-toast="实时服务状态监控需接入后端遥测接口（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">服务状态</button>
+        <button type="button" data-demo-toast="开发文档与 SDK 指南需接入文档站点" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">API 参考</button>
+        <button type="button" data-demo-toast="实时服务状态监控需接入后端遥测接口" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">服务状态</button>
       </div>
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">社区与合规</h3>
-        <button type="button" data-demo-toast="公司简介与信任中心页面需接入官网内容系统（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">信任中心</button>
+        <button type="button" data-demo-toast="公司简介与信任中心页面需接入官网内容系统" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">信任中心</button>
         <button type="button" data-demo-toast="开源仓库与社区链接将在正式发布后开放" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">GitHub / Discord</button>
       </div>
     </div>
@@ -518,7 +518,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           (!q || m.name.toLowerCase().includes(q) || m.provider.toLowerCase().includes(q))
         );
         if (filtered.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="6" class="py-8 px-6 text-center font-body text-body-md text-on-surface-variant">未找到匹配的示例模型，请尝试其他关键词或切换供应商筛选。</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="6" class="py-8 px-6 text-center font-body text-body-md text-on-surface-variant">未找到匹配的模型，请尝试其他关键词或切换供应商筛选。</td></tr>`;
           return;
         }
         tbody.innerHTML = filtered.map(m => `
