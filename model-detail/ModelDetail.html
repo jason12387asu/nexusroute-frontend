@@ -191,7 +191,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-col gap-1.5">
             <div class="flex flex-wrap items-center gap-3">
               <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Claude Opus 5.5</h1>
-              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">原型示例规格</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant"></span>
             </div>
             <div class="flex flex-wrap items-center gap-3">
               <code data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">anthropic/claude-opus-5.5</code>
@@ -218,11 +218,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Key Metrics Strip -->
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
         <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
-          <span class="font-label text-label-sm text-on-surface-variant">输入价格（示例）</span>
+          <span class="font-label text-label-sm text-on-surface-variant">输入价格</span>
           <span class="font-title text-title-lg text-on-surface">¥21.60 <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span></span>
         </div>
         <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
-          <span class="font-label text-label-sm text-on-surface-variant">输出价格（示例）</span>
+          <span class="font-label text-label-sm text-on-surface-variant">输出价格</span>
           <span class="font-title text-title-lg text-on-surface">¥108.00 <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span></span>
         </div>
         <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
@@ -255,7 +255,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex items-center justify-between gap-4">
               <div>
                 <h2 class="font-title text-title-lg text-on-surface">基准评测对比</h2>
-                <p class="font-label text-label-sm text-on-surface-variant">推理与代码基准测试示例得分（非实时评测）</p>
+                <p class="font-label text-label-sm text-on-surface-variant">推理与代码基准测试得分</p>
               </div>
               <div class="flex items-center gap-4">
                 <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface"><span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>Claude Opus 5.5</span>
@@ -269,7 +269,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
             <header class="px-5 py-3 border-b border-outline-variant flex items-center justify-between gap-4 bg-surface-container-low/50">
-              <div class="flex items-center gap-2" role="tablist" aria-label="SDK 集成示例">
+              <div class="flex items-center gap-2" role="tablist" aria-label="SDK 集成">
                 <button type="button" data-lang="ts" aria-selected="true" class="sdk-tab px-3 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-sm">TypeScript</button>
                 <button type="button" data-lang="py" aria-selected="false" class="sdk-tab px-3 py-1 rounded text-on-surface-variant font-label text-label-sm hover:text-on-surface">Python</button>
                 <button type="button" data-lang="curl" aria-selected="false" class="sdk-tab px-3 py-1 rounded text-on-surface-variant font-label text-label-sm hover:text-on-surface">cURL</button>
@@ -359,12 +359,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">开发者</h3>
-        <button type="button" data-demo-toast="开发文档与 SDK 指南需接入文档站点（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">API 参考</button>
-        <button type="button" data-demo-toast="实时服务状态监控需接入后端遥测接口（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">服务状态</button>
+        <button type="button" data-demo-toast="开发文档与 SDK 指南需接入文档站点" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">API 参考</button>
+        <button type="button" data-demo-toast="实时服务状态监控需接入后端遥测接口" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">服务状态</button>
       </div>
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">社区与合规</h3>
-        <button type="button" data-demo-toast="公司简介与信任中心页面需接入官网内容系统（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">信任中心</button>
+        <button type="button" data-demo-toast="公司简介与信任中心页面需接入官网内容系统" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">信任中心</button>
         <button type="button" data-demo-toast="开源仓库与社区链接将在正式发布后开放" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">GitHub / Discord</button>
       </div>
     </div>
