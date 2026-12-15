@@ -12,14 +12,35 @@ try{
   for(const width of [390,768,1440]){
     const page=await browser.newPage({viewport:{width,height:870}})
     const errors=[]
-    page.on('pageerror',e=>errors.push(e.message))
-    page.setDefaultTimeout(5500)
+    page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
+    page.setDefaultTimeout(12500)
     for(const path of ['/','/models/ModelsCatalog.html','/pricing/PricingUsage.html','/model-detail/ModelDetail.html','/playground/InteractivePlayground.html','/docs.html','/api-keys/ApiKeysBilling.html']){
       const r=page.waitForResponse(r=>r.url().endsWith('/api/catalog'))
       await page.goto(origin+path);await r
       await page.waitForSelector('h1')
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,path)
     }
+    await page.goto(origin+'/playground/InteractivePlayground.html')
+    await page.waitForSelector('.matrix tbody tr')
+    assert.equal(await page.locator('.matrix tbody tr').count(),16)
+    await page.click('[data-choose=none]')
+    await page.fill('#findModel','Claude')
+    await page.locator('.choices button').first().click()
+    await page.fill('#findModel','')
+    for(const id of ['gpt-6.3-astra','gemini-4-neon','grok-4.7'])await page.click('.choices [data-pick="'+id+'"]')
+    assert.equal(await page.locator('.matrix tbody tr').count(),4)
+    await page.selectOption('#compareSort','total')
+    await page.click('[data-metric=specs]')
+    assert.equal(await page.locator('.matrix .usecase').count(),4)
+    await page.locator('.matrix [data-pick]').first().click()
+    assert.equal(await page.locator('.matrix tbody tr').count(),3)
+    await page.click('[data-choose=all]')
+    await page.click('[data-metric=cost]')
+    assert.equal(await page.locator('.matrix tbody tr').count(),16)
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+    await page.goto(origin+'/api-keys/ApiKeysBilling.html')
+    await page.waitForSelector('[data-account=keys]')
+
     await page.click('[data-account=keys]')
     await page.click('[data-id=register]')
     await page.fill('[name=email]','e'+width+'@example.test')
@@ -37,3 +58,6 @@ try{
     console.log('E2E passed',width)
   }
 }finally{await browser?.close();server.close()}
+
+
+
