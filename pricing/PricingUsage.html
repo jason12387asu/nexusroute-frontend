@@ -533,8 +533,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <tr class="hover:bg-surface-container-low/50 transition-colors">
             <td class="py-3.5 px-6 font-title text-title-md text-on-surface">${m.name}</td>
             <td class="py-3.5 px-4 font-label text-label-lg text-on-surface-variant">${m.provider}</td>
-            <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface">¥${m.inPrice.toFixed(2)}</td>
-            <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface">¥${m.outPrice.toFixed(2)}</td>
+            <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface">本站 ¥${(m.inPrice*0.15).toFixed(2)} <span class="line-through text-on-surface-variant">官方 ¥${m.inPrice.toFixed(2)}</span></td>
+            <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface">本站 ¥${(m.outPrice*0.15).toFixed(2)} <span class="line-through text-on-surface-variant">官方 ¥${m.outPrice.toFixed(2)}</span></td>
             <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface-variant">${m.context}</td>
             <td class="py-3.5 px-6 font-label text-label-sm text-on-surface-variant">${m.type}</td>
           </tr>
@@ -561,13 +561,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const outM = Math.max(0, Number(calcOutEl.value) || 0) / 1000000;
         const selectedIdx = Number(calcModelEl.value) || 0;
         const selectedModel = models[selectedIdx];
-        const selectedCost = inM * selectedModel.inPrice + outM * selectedModel.outPrice;
+        const selectedCost = (inM * selectedModel.inPrice + outM * selectedModel.outPrice) * 0.15;
         calcPrimaryCostEl.textContent = `¥${selectedCost.toFixed(2)}`;
 
         const ranked = models.map((m, i) => ({
           ...m,
           isSelected: i === selectedIdx,
-          cost: inM * m.inPrice + outM * m.outPrice
+          cost: (inM * m.inPrice + outM * m.outPrice) * 0.15
         })).sort((a, b) => a.cost - b.cost);
 
         const maxCost = Math.max(...ranked.map(r => r.cost), 0.01);
