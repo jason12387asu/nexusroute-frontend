@@ -426,7 +426,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="grid grid-cols-3 gap-2 pt-3 border-t border-outline-variant tabular-nums">
               <div>
                 <div class="font-label text-label-sm text-on-surface-variant">输入 / 输出</div>
-                <div class="font-mono text-mono-sm text-on-surface">¥${m.inPrice.toFixed(2)} / ¥${m.outPrice.toFixed(2)}</div>
+                <div class="font-mono text-mono-sm text-on-surface">本站 ¥${(m.inPrice*0.15).toFixed(2)} / ¥${(m.outPrice*0.15).toFixed(2)} <span class="line-through text-on-surface-variant">官方 ¥${m.inPrice.toFixed(2)} / ¥${m.outPrice.toFixed(2)}</span></div>
               </div>
               <div>
                 <div class="font-label text-label-sm text-on-surface-variant">上下文</div>
@@ -454,7 +454,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </td>
             <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface">${m.contextLabel}</td>
-            <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface">¥${m.inPrice.toFixed(2)} / ¥${m.outPrice.toFixed(2)}</td>
+            <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface">本站 ¥${(m.inPrice*0.15).toFixed(2)} / ¥${(m.outPrice*0.15).toFixed(2)} <span class="line-through text-on-surface-variant">官方 ¥${m.inPrice.toFixed(2)} / ¥${m.outPrice.toFixed(2)}</span></td>
             <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface">${m.latency.toFixed(2)}s</td>
             <td class="py-3.5 px-4 font-mono text-mono-sm text-on-success-container">${m.tps} tok/s</td>
             <td class="py-3.5 px-4 font-mono text-mono-sm text-on-primary-container">${m.score}%</td>
