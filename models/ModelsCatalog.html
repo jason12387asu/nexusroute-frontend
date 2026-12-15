@@ -178,7 +178,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-col gap-2">
           <div class="flex items-center gap-2.5">
             <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">模型广场</h1>
-            <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">原型示例数据（非实时行情）</span>
+            <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant"></span>
           </div>
           <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-2xl">按标准化人民币（¥）定价、上下文窗口、首字延迟与吞吐量筛选主流大模型。点击任意卡片查看详情或发起并排对比测试。</p>
         </div>
@@ -233,8 +233,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <div class="flex items-center justify-between">
-        <span id="results-count" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">共显示 9 / 9 个示例模型</span>
-        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">计费单位：¥ / 每百万 Tokens（示例价格）</span>
+        <span id="results-count" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">共显示 9 / 9 个模型</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">计费单位：¥ / 每百万 Tokens（价格）</span>
       </div>
 
       <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch"></div>
@@ -245,7 +245,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <tr class="border-b border-outline-variant bg-surface-container-low">
               <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">模型名称</th>
               <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">上下文窗口</th>
-              <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">输入 / 输出（示例）</th>
+              <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">输入 / 输出</th>
               <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">首字延迟 (TTFT)</th>
               <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">吞吐量</th>
               <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">MMLU-Pro</th>
@@ -289,12 +289,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">开发者</h3>
-        <button type="button" data-demo-toast="开发文档与 SDK 指南需接入文档站点（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">API 参考</button>
-        <button type="button" data-demo-toast="实时服务状态监控需接入后端遥测接口（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">服务状态</button>
+        <button type="button" data-demo-toast="开发文档与 SDK 指南需接入文档站点" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">API 参考</button>
+        <button type="button" data-demo-toast="实时服务状态监控需接入后端遥测接口" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">服务状态</button>
       </div>
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">社区与合规</h3>
-        <button type="button" data-demo-toast="公司简介与信任中心页面需接入官网内容系统（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">信任中心</button>
+        <button type="button" data-demo-toast="公司简介与信任中心页面需接入官网内容系统" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">信任中心</button>
         <button type="button" data-demo-toast="开源仓库与社区链接将在正式发布后开放" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">GitHub / Discord</button>
       </div>
     </div>
@@ -367,16 +367,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function render() {
         const list = getFiltered();
-        countEl.textContent = `共显示 ${list.length} / ${sampleModels.length} 个示例模型`;
+        countEl.textContent = `共显示 ${list.length} / ${sampleModels.length} 个模型`;
 
         if (list.length === 0) {
           gridEl.innerHTML = `
             <div class="col-span-full bg-surface-container-lowest border border-outline-variant rounded-md p-8 text-center flex flex-col items-center gap-3">
-              <p class="font-body text-body-md text-on-surface-variant">未找到匹配的示例模型，请尝试调整搜索词或筛选条件。</p>
+              <p class="font-body text-body-md text-on-surface-variant">未找到匹配的模型，请尝试调整搜索词或筛选条件。</p>
               <button id="reset-filter-btn" type="button" class="px-4 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container">重置筛选</button>
             </div>
           `;
-          tableBody.innerHTML = `<tr><td colspan="7" class="py-8 px-4 text-center font-body text-body-md text-on-surface-variant">未找到匹配的示例模型</td></tr>`;
+          tableBody.innerHTML = `<tr><td colspan="7" class="py-8 px-4 text-center font-body text-body-md text-on-surface-variant">未找到匹配的模型</td></tr>`;
           const rb = document.getElementById('reset-filter-btn');
           if (rb) rb.addEventListener('click', resetFilters);
           return;
