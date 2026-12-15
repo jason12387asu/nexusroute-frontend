@@ -496,14 +496,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       const models = [
-        { name: 'GPT-6 Luna', provider: 'OpenAI', inPrice: 18.00, outPrice: 72.00, context: '256k', type: '按量计费 · 支持缓存' },
-        { name: 'o4-mini Reasoning', provider: 'OpenAI', inPrice: 7.90, outPrice: 31.60, context: '128k', type: '按量计费 · 推理计价' },
+        { name: 'GPT-6.3 Astra', provider: 'OpenAI', inPrice: 18.00, outPrice: 72.00, context: '256k', type: '按量计费 · 支持缓存' },
+        { name: 'GPT-6.2 Sol', provider: 'OpenAI', inPrice: 7.90, outPrice: 31.60, context: '128k', type: '按量计费 · 推理计价' },
         { name: 'Claude Opus 5.5', provider: 'Anthropic', inPrice: 21.60, outPrice: 108.00, context: '200k', type: '按量计费 · 支持缓存' },
-        { name: 'Claude Sonnet 5.2', provider: 'Anthropic', inPrice: 10.80, outPrice: 54.00, context: '200k', type: '按量计费 · 支持缓存' },
-        { name: 'Gemini 3.8 Pro', provider: 'Google', inPrice: 9.00, outPrice: 36.00, context: '1M', type: '按量计费 · 长上下文' },
-        { name: 'Gemini 3.8 Flash', provider: 'Google', inPrice: 0.72, outPrice: 2.88, context: '1M', type: '按量计费 · 极速低价' },
+        { name: 'Claude Sonnet 5.5', provider: 'Anthropic', inPrice: 10.80, outPrice: 54.00, context: '200k', type: '按量计费 · 支持缓存' },
+        { name: 'Gemini 4 Neon', provider: 'Google', inPrice: 9.00, outPrice: 36.00, context: '1M', type: '按量计费 · 长上下文' },
+        { name: 'Gemini 4 Hydrogen', provider: 'Google', inPrice: 0.72, outPrice: 2.88, context: '1M', type: '按量计费 · 极速低价' },
         { name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', inPrice: 1.00, outPrice: 2.00, context: '128k', type: '按量计费 · 自动缓存' },
-        { name: 'DeepSeek R2', provider: 'DeepSeek', inPrice: 3.80, outPrice: 14.50, context: '128k', type: '按量计费 · 深度推理' }
+        { name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', inPrice: 3.80, outPrice: 14.50, context: '128k', type: '按量计费 · 深度推理' }
       ];
 
       const tbody = document.getElementById('pricing-tbody');
