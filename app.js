@@ -161,15 +161,86 @@ function detail(){
   <div class="row line">${source(m)}<b>${m.official?.map(money).join(' / ')||'—'}</b></div><p class="hint">${m.scope||'以网关为准'}。${rateInfo(m)}${m.live?'':'目标价仅供估算，尚未开售。'}</p></div></div>
   <div class="row heading"><h2>请求示例</h2>${button(url('prices',m),'估算成本','','calculator')}</div>${sample(m)}${hint()}</section>`
 }
-let pair
-function compare(){
-  if(!pair)pair=[selected(),models.find(m=>m!==selected())]
-  return `<section class="wrap page">${intro('模型对比','并排查看能力、上下文和费用，选择适合你业务的模型。',moneySwitch())}
-  <div class="duo comparison">${pair.map((m,j)=>`<article class="panel"><select data-side="${j}" aria-label="模型 ${j+1}">${options(m,models.filter(x=>x!==pair[1-j]))}</select>
-  ${details(m)}<p>${m.description}</p>${chips(m)}
-  ${[['上下文',m.context],[status(m)+' · 输入',money(m.price?.[0])],[status(m)+' · 输出',money(m.price?.[1])],['100 万输入 + 20 万输出',money(estimate(m.price,1e6,2e5))]].map(([l,r])=>`<div class="line row"><span>${l}</span><b>${r}</b></div>`).join('')}${button(url('detail',m),'模型详情')}</article>`).join('')}</div>
-  ${hint()}<div class="callout row"><div><h3>想试试真实回答？</h3><p>在网关实验室中使用已接入模型。发送请求会消耗账户额度。</p></div>${action('playground','打开实验室')}</div></section>`
+let comparison,comparisonMode='cost',sortMetric='default',needle='',pickerOpen=true
+function compared(){
+  if(!comparison){
+    const requested=params.getAll('model').filter(id=>get(id))
+    const saved=read('comparison',[])
+    const ids=Array.isArray(saved)?saved.filter(id=>get(id)):[]
+    comparison=new Set([...requested,...(ids.length?ids:models.map(m=>m.id))])
+  }
+  return [...comparison].map(get).filter(Boolean)
 }
+function choices(){
+  const found=match(needle)
+  return found.length?found.map(m=>`<button type="button" data-pick="${m.id}" aria-pressed="${comparison.has(m.id)}">${mark(m)}<span>${esc(m.name)}</span>${i('check',15)}</button>`).join(''):'<p>没有匹配的模型，试试其他名称。</p>'
+}
+function matrix(){
+  const list=compared(),cost=m=>estimate(m.price,1000000,200000)
+  if(!list.length)return `<div class="empty"><h3>请选择想对比的模型</h3><button class="btn" data-choose="all">全部加入</button></div>`
+  if(sortMetric!=='default'){
+    const metric=m=>sortMetric==='total'?cost(m):m.price?.[sortMetric]
+    list.sort((a,b)=>(metric(a)??Infinity)-(metric(b)??Infinity))
+  }
+  const rates=comparisonMode==='cost'
+  const headings=rates?['模型','输入单价','输出单价','预估费用','官网预估','价格类型']:['模型','上下文','能力','适用场景','接入状态']
+  return `<div class="matrix" tabindex="0" aria-label="模型对比表，可横向滚动"><table>
+    <thead><tr>${headings.map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead>
+    <tbody>${list.map(m=>`<tr data-model="${m.id}"><th scope="row">${details(m)}<button class="icon" data-pick="${m.id}" aria-label="移除 ${esc(m.name)}">${i('x',15)}</button></th>
+    ${rates?`<td>${money(m.price?.[0])}</td><td>${money(m.price?.[1])}</td><td class="price">${money(cost(m))}</td><td>${money(estimate(m.official,1000000,200000))}</td><td>${status(m)}</td>`:
+      `<td>${m.context}</td><td>${chips(m)}</td><td class="usecase">${esc(m.description)}</td><td>${m.live?'已接入':'待接入'}</td>`}</tr>`).join('')}</tbody></table></div>`
+}
+function compare(){
+  const n=compared().length
+  return `<section class="wrap page comparePage">${intro('模型对比','选择任意数量的模型，对比同等用量下的费用与能力。',moneySwitch())}
+  <div class="panel picker"><div class="row">
+    <button class="pickTitle" data-expand aria-expanded="${pickerOpen}">选择模型 <span id="count">${n} / ${models.length}</span> ${i('chevron-down',17)}</button>
+    <div class="pickActions"><button data-choose="all">全选</button><button data-choose="none">清空</button></div>
+  </div>
+  <div id="pickerBody" ${pickerOpen?'':'hidden'}>
+    <label class="input">${i('search')}<input id="findModel" type="search" aria-label="查找对比模型" placeholder="搜索模型、厂商或能力" value="${esc(needle)}"></label>
+    <div class="choices">${choices()}</div>
+  </div></div>
+  <div class="row matrixTop"><div class="pills"><button data-metric="cost" aria-pressed="${comparisonMode==='cost'}">价格与成本</button><button data-metric="specs" aria-pressed="${comparisonMode==='specs'}">能力与规格</button></div>
+  <select id="compareSort" aria-label="对比排序">${[['default','选择顺序'],['total','预估费用最低'],['0','输入价格最低'],['1','输出价格最低']].map(([k,v])=>`<option value="${k}" ${sortMetric===k?'selected':''}>${v}</option>`).join('')}</select></div>
+  <p class="hint" id="basis" ${comparisonMode==='cost'?'':'hidden'}>单价按每百万文本 Token 展示。预估费用按累计 100 万输入、20 万输出计算。</p>
+  <div id="matrixBox">${matrix()}</div>${hint()}
+  <div class="callout row"><div><h3>打开对话实验室</h3><p>登录后可选择已接入模型，发送请求按实际用量计费。</p></div>${action('playground','打开实验室')}</div></section>`
+}
+function refreshMatrix(){
+  const box=$('.matrix'),x=box?.scrollLeft||0,y=box?.scrollTop||0
+  $('#matrixBox').innerHTML=matrix()
+  $('.matrix')?.scrollTo(x,y)
+  $('#count').textContent=comparison.size+' / '+models.length
+  all('.choices [data-pick]').forEach(b=>b.setAttribute('aria-pressed',comparison.has(b.dataset.pick)))
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.comparePage button')
+  if(!b)return
+  const d=b.dataset
+  if('expand'in d){
+    pickerOpen=!pickerOpen;$('#pickerBody').hidden=!pickerOpen;b.setAttribute('aria-expanded',pickerOpen)
+  }
+  if(d.metric){
+    comparisonMode=d.metric
+    all('[data-metric]').forEach(t=>t.setAttribute('aria-pressed',t===b))
+    $('#basis').hidden=d.metric!=='cost'
+    refreshMatrix()
+  }
+  if(d.pick||d.choose){
+    if(d.choose)comparison=new Set(d.choose==='all'?models.map(m=>m.id):[])
+    else if(comparison.has(d.pick))comparison.delete(d.pick)
+    else comparison.add(d.pick)
+    save('comparison',[...comparison]);refreshMatrix()
+  }
+})
+document.addEventListener('input',e=>{
+  if(e.target.id==='findModel'){needle=e.target.value;$('.choices').innerHTML=choices()}
+})
+document.addEventListener('change',e=>{
+  if(e.target.id==='compareSort'){sortMetric=e.target.value;refreshMatrix()}
+})
+
 const endpoint=()=>`<div class="line row"><span>Base URL</span>${ready?`<b>${codeUrl} ${copy(codeUrl)}</b>`:'接入后开放'}</div>`
 function docs(){
   return `<section class="wrap page docs">${intro('快速接入','使用 OpenAI 兼容的 Chat Completions 接口。',action('dashboard','控制台','btn dark'))}
@@ -214,7 +285,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',({target:t})=>{
   if(t.id==='calc')updateCost()
   if(t.id==='provider'||t.id==='sort'){filters[t.id]=t.value;filter()}
-  if(t.hasAttribute('data-side')){pair[t.dataset.side]=get(t.value);render()}
+
   if(t.id==='docModel')$('#sample').outerHTML=sample(get(t.value))
 })
 document.addEventListener('keydown',e=>{
@@ -284,7 +355,7 @@ function update(info){
     return !r?m:{...m,official:pairOf(r.official),price:pairOf(r.sale),live:r.live,source:r.source,rate:r}
   }).sort((a,b)=>Number(b.live)-Number(a.live))
   ready=models.some(m=>m.live)
-  if(pair)pair=pair.map(m=>get(m.id))
+
   if($('.blocks')||$('main form'))return
   if($('#docModel'))params.set('model',$('#docModel').value)
   const active=document.activeElement?.id
@@ -311,7 +382,7 @@ if(config.mode==='live'){
     models=mergePricing(p)
     ready=models.some(m=>m.live)
     notice=ready?'服务已开放':'暂无已接入模型'
-    if(pair)pair=pair.map(m=>get(m.id))
+
     render()
   }catch{notice='暂时无法确认服务状态';render()}
   if(dialog.open&&dialog.classList.contains('access'))openAccount(destination,dialog.querySelector('[data-auth]').dataset.auth==='login'?'register':'login')
@@ -331,4 +402,6 @@ if(page==='home'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
     })
   },{passive:true})
 }
+
+
 
