@@ -1,0 +1,1075 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusRoute — 首页</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6D28D9',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F3E8FF',
+        'on-primary-container': '#4C1D95',
+        'secondary': '#4B5563',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F7F8FA',
+        'on-secondary-container': '#111827',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#F1F3F6',
+        'surface-container-high': '#E5E7EB',
+        'on-surface': '#111827',
+        'on-surface-variant': '#4B5563',
+        'outline': '#6B7280',
+        'outline-variant': '#E5E7EB',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#1C1917',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-2.88px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "MiSans", "Noto Sans SC", "Plus Jakarta Sans", sans-serif; }
+    @keyframes routeFlow {
+      from { stroke-dashoffset: 32; }
+      to { stroke-dashoffset: 0; }
+    }
+    .route-pulse {
+      stroke-dasharray: 6 10;
+      animation: routeFlow 1.6s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .route-pulse { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+    <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="NexusRouteHome.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="6" fill="#6D28D9"></rect>
+            <path d="M8.5 14C8.5 10.9624 10.9624 8.5 14 8.5C17.0376 8.5 19.5 10.9624 19.5 14C19.5 17.0376 17.0376 19.5 14 19.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+            <circle cx="14" cy="14" r="2.5" fill="#FFFFFF"></circle>
+            <path d="M19.5 14H22.5M5.5 14H8.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-tight">nexusroute</span>
+        </a>
+
+        <button id="open-search-btn" type="button" class="hidden md:flex items-center justify-between gap-4 min-w-0 px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-outline transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">search</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">搜索模型</span>
+          </span>
+          <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded-sm bg-surface-container-low border border-outline-variant text-on-surface-variant">⌘K</kbd>
+        </button>
+      </div>
+
+      <nav aria-label="主导航" class="hidden lg:flex items-center gap-5 whitespace-nowrap">
+        <a href="NexusRouteHome.html" aria-current="page" class="font-label text-label-lg text-on-primary-container">
+          <span data-design-text-token="label-lg">首页</span>
+        </a>
+        <a href="../models/ModelsCatalog.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">模型广场</span>
+        </a>
+        <a href="../playground/InteractivePlayground.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">对比实验室</span>
+        </a>
+        <a href="../model-detail/ModelDetail.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">模型详情</span>
+        </a>
+        <a href="../api-keys/ApiKeysBilling.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">API 密钥与账单</span>
+        </a>
+        <a href="../pricing/PricingUsage.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">定价与使用套餐</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="../pricing/PricingUsage.html" class="hidden xl:inline-flex items-center justify-center gap-2 px-3 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+          <span data-design-text-token="label-lg">查看定价</span>
+        </a>
+        <button data-demo-toast="登录与账号鉴权需接入后端认证服务（当前为前端演示原型）" type="button" class="hidden sm:inline-flex items-center justify-center gap-2 px-3 py-2 rounded bg-transparent text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+          <span data-design-text-token="label-lg">登录</span>
+        </button>
+        <a href="../api-keys/ApiKeysBilling.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+          <span data-design-text-token="label-lg">获取 API 密钥</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="打开导航菜单" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav-drawer" hidden aria-label="移动端导航" class="lg:hidden border-t border-outline-variant bg-surface px-page-margin py-3 flex flex-col gap-1">
+      <a href="NexusRouteHome.html" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg">首页</a>
+      <a href="../models/ModelsCatalog.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">模型广场</a>
+      <a href="../playground/InteractivePlayground.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">对比实验室</a>
+      <a href="../model-detail/ModelDetail.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">模型详情</a>
+      <a href="../api-keys/ApiKeysBilling.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">API 密钥与账单</a>
+      <a href="../pricing/PricingUsage.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">定价与使用套餐</a>
+    </nav>
+  </header>
+
+  <main class="min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Hero Section -->
+    <section class="relative overflow-hidden pt-16 pb-12 lg:pt-24 lg:pb-16">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <canvas id="hero-orbital-canvas" class="w-full h-full opacity-90"></canvas>
+      </div>
+
+      <div class="relative max-w-6xl mx-auto px-page-margin">
+        <div class="max-w-xl flex flex-col gap-6">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-surface text-balance">多模型时代<br>统一接入网关</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-lg">在一个中立、高可用的平台上安全调度全部 AI 工作负载，以最优性价比自动匹配最合适的模型。</p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="../api-keys/ApiKeysBilling.html" class="inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+              <span data-design-text-token="label-lg">获取 API 密钥</span>
+            </a>
+
+            <button id="copy-agent-cmd" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+              <span data-design-text-token="label-lg" id="copy-agent-label">命令行快速接入</span>
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">content_copy</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-10 pt-2 tabular-nums">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface font-bold">1,100T+</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">月均处理 Tokens（示例）</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface font-bold">1,500万+</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">活跃开发者</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface font-bold">700+</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">接入模型</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Monochrome Partner Logo Strip -->
+    <section class="py-10 border-b border-outline-variant/60">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 items-center gap-8 text-on-surface-variant">
+          <div class="flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2L18 10L10 18L2 10L10 2Z"></path></svg><span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">Veloce</span></div>
+          <div class="flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="3" width="6" height="6" rx="1"></rect><rect x="10" y="3" width="6" height="6" rx="1"></rect><rect x="6" y="11" width="6" height="6" rx="1"></rect></svg><span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">Strata</span></div>
+          <div class="flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><circle cx="10" cy="10" r="3" fill="#FFFFFF"></circle></svg><span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">Kinetix</span></div>
+          <div class="flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 10C2 5.58 5.58 2 10 2V18C5.58 18 2 14.42 2 10Z"></path><path d="M12 2H18V18H12V2Z" opacity="0.5"></path></svg><span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">Quanta</span></div>
+          <div class="flex items-center justify-center gap-2"><span data-design-text-token="title-lg" class="font-title text-title-lg font-bold tracking-tight">orbital</span></div>
+          <div class="flex items-center justify-center gap-2"><span data-design-text-token="title-lg" class="font-title text-title-lg font-bold tracking-tight">aether</span></div>
+          <div class="flex items-center justify-center gap-2"><span data-design-text-token="title-lg" class="font-title text-title-lg font-bold tracking-widest uppercase">HELIOS</span></div>
+          <div class="flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><polygon points="10,2 18,17 2,17"></polygon></svg><span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">Synapse</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. One API for Every Model -->
+    <section id="models" class="py-section-md lg:py-section-lg">
+      <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">一套 API，调用全网大模型</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">汇聚 100+ 供应商的 700+ 模型，覆盖文本、图像、视频、语音与向量检索（以下为示例用量数据）。</p>
+          </div>
+          <a href="../models/ModelsCatalog.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change shrink-0">
+            <span data-design-text-token="label-lg">浏览模型广场</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+          <div id="modality-tablist" role="tablist" aria-label="模型模态分类" class="flex items-center gap-6 border-b border-outline-variant overflow-x-auto">
+            <button role="tab" data-modality="text" aria-selected="true" class="modality-tab inline-flex items-center gap-2 pb-3 border-b-2 border-primary text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-tab-switch">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">title</span>
+              <span data-design-text-token="label-lg">文本对话</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">324</span>
+            </button>
+            <button role="tab" data-modality="image" aria-selected="false" class="modality-tab inline-flex items-center gap-2 pb-3 border-b-2 border-transparent text-on-surface-variant font-label text-label-lg whitespace-nowrap transition-colors duration-tab-switch hover:text-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">image</span>
+              <span data-design-text-token="label-lg">图像生成</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">68</span>
+            </button>
+            <button role="tab" data-modality="video" aria-selected="false" class="modality-tab inline-flex items-center gap-2 pb-3 border-b-2 border-transparent text-on-surface-variant font-label text-label-lg whitespace-nowrap transition-colors duration-tab-switch hover:text-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span>
+              <span data-design-text-token="label-lg">视频生成</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">33</span>
+            </button>
+            <button role="tab" data-modality="speech" aria-selected="false" class="modality-tab inline-flex items-center gap-2 pb-3 border-b-2 border-transparent text-on-surface-variant font-label text-label-lg whitespace-nowrap transition-colors duration-tab-switch hover:text-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">graphic_eq</span>
+              <span data-design-text-token="label-lg">语音合成</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">47</span>
+            </button>
+            <button role="tab" data-modality="embeddings" aria-selected="false" class="modality-tab inline-flex items-center gap-2 pb-3 border-b-2 border-transparent text-on-surface-variant font-label text-label-lg whitespace-nowrap transition-colors duration-tab-switch hover:text-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-lg">向量嵌入</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">41</span>
+            </button>
+            <button role="tab" data-modality="rerank" aria-selected="false" class="modality-tab inline-flex items-center gap-2 pb-3 border-b-2 border-transparent text-on-surface-variant font-label text-label-lg whitespace-nowrap transition-colors duration-tab-switch hover:text-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_vert</span>
+              <span data-design-text-token="label-lg">重排序</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">13</span>
+            </button>
+            <button role="tab" data-modality="audio" aria-selected="false" class="modality-tab inline-flex items-center gap-2 pb-3 border-b-2 border-transparent text-on-surface-variant font-label text-label-lg whitespace-nowrap transition-colors duration-tab-switch hover:text-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">headphones</span>
+              <span data-design-text-token="label-lg">实时音频</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">4</span>
+            </button>
+          </div>
+
+          <div id="model-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-6 items-stretch"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Auto-Router -->
+    <section id="routing" class="py-section-md lg:py-section-lg">
+      <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">更优效果、更快响应、<br>更低成本，一次兼得。</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">NexusRoute 基于全网推理延迟、可用性与价格信号，为每次请求动态挑选最优模型与供应商，显著降低失败率与 Token 支出。</p>
+          <div class="pt-1">
+            <a href="../playground/InteractivePlayground.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">前往对比实验室</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+            <header class="px-5 py-3.5 border-b border-outline-variant flex items-center justify-between">
+              <code data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">model: &#34;nexus/auto&#34;</code>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">智能路由分配（示例）</span>
+            </header>
+
+            <div class="p-6 grid grid-cols-1 sm:grid-cols-12 items-center gap-4">
+              <div class="sm:col-span-6 relative h-44 flex items-center">
+                <div class="z-10 w-10 h-10 rounded-md bg-surface-container-lowest border border-outline-variant flex items-center justify-center shadow-sm">
+                  <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <rect width="28" height="28" rx="6" fill="#6D28D9"></rect>
+                    <circle cx="14" cy="14" r="3" fill="#FFFFFF"></circle>
+                    <path d="M18 14H22M6 14H10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+                  </svg>
+                </div>
+
+                <svg class="flex-1 h-44 -ml-1" viewBox="0 0 220 176" fill="none" aria-hidden="true">
+                  <path d="M0 88 C90 88, 120 22, 220 22" stroke="#E5E7EB" stroke-width="1.5"></path>
+                  <path d="M0 88 C90 88, 120 66, 220 66" stroke="#E5E7EB" stroke-width="1.5"></path>
+                  <path d="M0 88 C90 88, 120 110, 220 110" stroke="#E5E7EB" stroke-width="1.5"></path>
+                  <path d="M0 88 C90 88, 120 154, 220 154" stroke="#E5E7EB" stroke-width="2"></path>
+                  <path d="M0 88 C90 88, 120 22, 220 22" stroke="#6D28D9" stroke-width="1.5" stroke-opacity="0.45" class="route-pulse"></path>
+                  <path d="M0 88 C90 88, 120 110, 220 110" stroke="#6D28D9" stroke-width="1.5" stroke-opacity="0.65" class="route-pulse"></path>
+                  <path d="M0 88 C90 88, 120 154, 220 154" stroke="#6D28D9" stroke-width="2.2" stroke-opacity="0.9" class="route-pulse"></path>
+                </svg>
+              </div>
+
+              <div class="sm:col-span-6 flex flex-col gap-3 tabular-nums">
+                <div class="flex items-center justify-between gap-3 py-1">
+                  <div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">neurology</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Claude Opus 5.5</span></div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">5%</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 py-1">
+                  <div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">rocket_launch</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Grok 4.7</span></div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">10%</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 py-1">
+                  <div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">auto_awesome</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Gemini 3.8 Flash</span></div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">25%</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 py-1">
+                  <div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">bolt</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">DeepSeek V4.1 Flash</span></div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">60%</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="px-5 py-3.5 bg-surface-container-low/50 border-t border-outline-variant flex items-center justify-between tabular-nums">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">本月估算节省（示例）</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">¥342,800.00</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Failover Uptime Matrix -->
+    <section class="py-section-md lg:py-section-lg">
+      <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
+        <div class="lg:col-span-7 order-2 lg:order-1">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">上游供应商状态</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">最近 60 分钟（示例）</span>
+            </header>
+
+            <div id="uptime-matrix" class="flex flex-col gap-4"></div>
+
+            <div class="pt-3 border-t border-outline-variant flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">经由 NexusRoute 调度</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-success-container">99.999% 可用性</span>
+              </div>
+              <div id="nexus-uptime-bar" class="grid gap-1" style="grid-template-columns: repeat(32, minmax(0, 1fr));"></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="lg:col-span-5 order-1 lg:order-2 flex flex-col gap-4">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">无惧上游宕机与限流</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">默认开启多节点故障转移，无需手动编写重试逻辑，也不会为失败请求付费。支持绑定自有供应商密钥以扩展并发配额。</p>
+          <div class="pt-1">
+            <a href="#usage" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">了解故障转移机制</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Usage & Spend Analytics -->
+    <section id="usage" class="py-section-md lg:py-section-lg">
+      <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">用量、模型与账单，一站式统览</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">支持自带密钥（BYOK）并保留原有供应商协议价。团队成员的每一次调用、模型分布与费用明细均汇总在同一控制面板。</p>
+          <div class="pt-1">
+            <a href="#guardrails" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">查看数据看板详情</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+            <header class="px-6 py-4 border-b border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">生产环境 (Production)</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">最近 14 天（示例）</span>
+            </header>
+
+            <div class="p-6 flex flex-col gap-6">
+              <div class="grid grid-cols-3 gap-4 tabular-nums">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">请求次数</span>
+                  <div class="flex items-baseline gap-1.5">
+                    <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface font-bold">130万</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container">+12%</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Token 用量</span>
+                  <div class="flex items-baseline gap-1.5">
+                    <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface font-bold">84亿</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container">+9%</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">估算消费</span>
+                  <div class="flex items-baseline gap-1.5">
+                    <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface font-bold">¥9,880</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="w-full h-32">
+                <canvas id="usage-chart-canvas" class="w-full h-full"></canvas>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-5">
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span>Claude Opus 5.5</span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-success"></span>GPT-6.1 Sol</span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-warning"></span>Gemini 4 Argon</span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-error"></span>其他模型</span>
+              </div>
+
+              <div class="pt-4 border-t border-outline-variant flex flex-col gap-2 tabular-nums">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">月度预算上限</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">¥9,880 / ¥15,000</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 65.8%;"></div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">达到 80% 触发预警，达到 100% 自动熔断。</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Guardrails & Policies -->
+    <section id="guardrails" class="py-section-md lg:py-section-lg">
+      <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
+        <div class="lg:col-span-6 order-2 lg:order-1">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+            <header class="px-6 py-4 border-b border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">生产环境</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">工作区安全策略</span>
+            </header>
+
+            <div class="divide-y divide-outline-variant px-6">
+              <div class="py-4 flex items-center justify-between gap-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">零数据保留 (ZDR)</span>
+                <button type="button" role="switch" aria-checked="false" aria-label="零数据保留" class="policy-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-surface-container-high transition-colors duration-state-change ease-state-change">
+                  <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-container-lowest shadow-sm transition-transform duration-state-change ease-state-change translate-x-0"></span>
+                </button>
+              </div>
+
+              <div class="py-4 flex items-center justify-between gap-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">允许提示词用于模型训练</span>
+                <button type="button" role="switch" aria-checked="true" aria-label="允许提示词用于模型训练" class="policy-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-state-change ease-state-change">
+                  <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary shadow-sm transition-transform duration-state-change ease-state-change translate-x-5"></span>
+                </button>
+              </div>
+
+              <div class="py-4 flex items-center justify-between gap-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">数据驻留区域</span>
+                <div role="tablist" aria-label="数据驻留区域" class="inline-flex items-center p-1 rounded bg-surface-container-low border border-outline-variant gap-1">
+                  <button type="button" role="tab" aria-selected="true" class="region-tab px-2.5 py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm transition-colors">不限</button>
+                  <button type="button" role="tab" aria-selected="false" class="region-tab px-2.5 py-1 rounded-sm text-on-surface-variant font-label text-label-sm transition-colors hover:text-on-surface">EU</button>
+                  <button type="button" role="tab" aria-selected="false" class="region-tab px-2.5 py-1 rounded-sm text-on-surface-variant font-label text-label-sm transition-colors hover:text-on-surface">US</button>
+                </div>
+              </div>
+
+              <div class="py-4 flex items-center justify-between gap-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">允许的供应商</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-7 h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">neurology</span></span>
+                  <span class="w-7 h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">auto_awesome</span></span>
+                  <span class="w-7 h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">bolt</span></span>
+                  <span class="w-7 h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">cloud</span></span>
+                  <span class="w-7 h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center font-mono text-mono-sm text-on-surface-variant">+8</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-5">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">您的数据，由您做主</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">自主指定哪些供应商可访问您的提示词、是否允许留存数据以及推理节点所在区域。无论调用何种模型，平台均在网关层强制执行合规策略。</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 pt-1">
+            <div class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span><span data-design-text-token="body-md" class="font-body text-body-md">SSO 与 SCIM 权限同步</span></div>
+            <div class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span><span data-design-text-token="body-md" class="font-body text-body-md">零数据保留 (ZDR)</span></div>
+            <div class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span><span data-design-text-token="body-md" class="font-body text-body-md">EU / US 区域定向路由</span></div>
+            <div class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span><span data-design-text-token="body-md" class="font-body text-body-md">多工作区与预算配额</span></div>
+            <div class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span><span data-design-text-token="body-md" class="font-body text-body-md">支持自带密钥 (BYOK)</span></div>
+            <div class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span><span data-design-text-token="body-md" class="font-body text-body-md">完整操作审计日志</span></div>
+            <div class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span><span data-design-text-token="body-md" class="font-body text-body-md">私有节点与专线接入</span></div>
+            <div class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span><span data-design-text-token="body-md" class="font-body text-body-md">企业级 SLA 可用性保障</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Ecosystem Showcase -->
+    <section id="ecosystem" class="py-section-md lg:py-section-lg">
+      <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">基于 NexusRoute 构建的标杆应用</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">全球超过 25 万个 AI 应用正在通过 NexusRoute 服务 420 万+ 终端用户</p>
+          </div>
+          <a href="../models/ModelsCatalog.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change shrink-0">
+            <span data-design-text-token="label-lg">查看全部</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col transition-colors duration-state-change hover:border-outline">
+            <div class="h-44 bg-surface-container-low p-5 flex flex-col justify-between border-b border-outline-variant">
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-surface-container-high"></span><span class="w-2.5 h-2.5 rounded-full bg-surface-container-high"></span><span class="w-2.5 h-2.5 rounded-full bg-surface-container-high"></span></div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-3 flex flex-col gap-1.5">
+                <code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">nexus.chat.completions.create()</code>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">正在部署预览容器...</span>
+              </div>
+            </div>
+            <div class="p-5 flex items-start gap-3">
+              <div class="w-10 h-10 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">code_blocks</span></div>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">ForgeIDE</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">从自然语言构想到全栈应用部署的最快路径</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col transition-colors duration-state-change hover:border-outline">
+            <div class="h-44 bg-surface-container-low p-5 flex flex-col justify-between border-b border-outline-variant">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">agent_loop_v2</span>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">运行中</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-3 flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">记忆图谱已同步</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">42ms</span>
+              </div>
+            </div>
+            <div class="p-5 flex items-start gap-3">
+              <div class="w-10 h-10 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">smart_toy</span></div>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Hermes Agent</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">随业务演进持续成长的自主智能体</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col transition-colors duration-state-change hover:border-outline">
+            <div class="h-44 bg-surface-container-low p-5 flex flex-col justify-between border-b border-outline-variant">
+              <div class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">terminal</span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">kilo-cli --auto</span></div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-3 flex flex-col gap-1">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">✓ 已重构 14 个代码文件</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-success-container">0 项静态检查错误</span>
+              </div>
+            </div>
+            <div class="p-5 flex items-start gap-3">
+              <div class="w-10 h-10 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">deployed_code</span></div>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">KiloCode</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">开源 AI 编程助手与自动化重构代理</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Bottom CTA Banner -->
+    <section id="cta" class="py-section-md">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="relative overflow-hidden bg-surface-container-lowest border border-outline-variant rounded-lg p-8 lg:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="relative z-10 flex flex-col gap-4 max-w-lg">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">一个 API 密钥，畅联 700+ 模型。</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">几分钟内即可发起首次请求。按实际用量计费，无需预付月度订阅。</p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="../models/ModelsCatalog.html" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90">
+                <span data-design-text-token="label-lg">免费开始使用</span>
+              </a>
+              <a href="../playground/InteractivePlayground.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-low">
+                <span data-design-text-token="label-lg">进入对比实验室</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="pointer-events-none hidden lg:flex items-center justify-center relative w-80 h-40 shrink-0" aria-hidden="true">
+            <svg class="absolute inset-0 w-full h-full overflow-visible" viewBox="0 0 320 160" fill="none">
+              <ellipse cx="160" cy="80" rx="64" ry="38" stroke="#E5E7EB" stroke-width="1"></ellipse>
+              <ellipse cx="160" cy="80" rx="112" ry="66" stroke="#E5E7EB" stroke-width="1"></ellipse>
+              <ellipse cx="160" cy="80" rx="164" ry="96" stroke="#E5E7EB" stroke-width="1"></ellipse>
+              <ellipse cx="160" cy="80" rx="220" ry="128" stroke="#E5E7EB" stroke-width="0.75" stroke-opacity="0.6"></ellipse>
+            </svg>
+            <div class="relative z-10 w-12 h-12 rounded-md bg-primary flex items-center justify-center shadow-sm">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                <path d="M8.5 14C8.5 10.9624 10.9624 8.5 14 8.5C17.0376 8.5 19.5 10.9624 19.5 14C19.5 17.0376 17.0376 19.5 14 19.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path>
+                <circle cx="14" cy="14" r="2.5" fill="#FFFFFF"></circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-outline-variant bg-surface py-14">
+    <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-2 md:grid-cols-6 gap-8">
+      <div class="col-span-2 md:col-span-1 flex flex-col gap-3">
+        <a href="NexusRouteHome.html" class="flex items-center gap-2">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#6D28D9"></rect><circle cx="14" cy="14" r="3" fill="#FFFFFF"></circle></svg>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">nexusroute</span>
+        </a>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">© 2026 NexusRoute</p>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">产品服务</h3>
+        <a href="NexusRouteHome.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">首页</a>
+        <a href="../models/ModelsCatalog.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">模型广场</a>
+        <a href="../playground/InteractivePlayground.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">模型对比实验室</a>
+        <a href="../model-detail/ModelDetail.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">模型详情</a>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">账单与套餐</h3>
+        <a href="../api-keys/ApiKeysBilling.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">API 密钥与账单</a>
+        <a href="../pricing/PricingUsage.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">定价与使用套餐</a>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">平台能力</h3>
+        <a href="#routing" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">自动路由</a>
+        <a href="#usage" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">用量分析</a>
+        <a href="#guardrails" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">安全合规</a>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">开发者</h3>
+        <button type="button" data-demo-toast="开发文档与 SDK 指南需接入文档站点（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">API 参考</button>
+        <button type="button" data-demo-toast="实时服务状态监控需接入后端遥测接口（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">服务状态</button>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">社区与合规</h3>
+        <button type="button" data-demo-toast="公司简介与信任中心页面需接入官网内容系统（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">信任中心</button>
+        <button type="button" data-demo-toast="开源仓库与社区链接将在正式发布后开放" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">GitHub / Discord</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command-K Search Modal -->
+  <div id="search-modal" hidden class="fixed inset-0 z-50 bg-on-surface/30 backdrop-blur-xs flex items-start justify-center pt-24 px-page-margin" role="dialog" aria-modal="true" aria-label="快速搜索模型">
+    <div class="w-full max-w-lg bg-surface-container-lowest border border-outline-variant rounded-md shadow-xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-outline-variant flex items-center gap-3">
+        <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">search</span>
+        <input id="modal-search-input" type="text" placeholder="搜索 700+ 模型（例如 DeepSeek、Claude、GPT-6）..." class="w-full bg-transparent border-0 focus:ring-0 font-body text-body-md text-on-surface placeholder:text-outline p-0">
+        <button id="close-search-btn" type="button" class="px-2 py-0.5 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface-variant">ESC</button>
+      </div>
+      <div id="modal-search-results" class="p-2 max-h-72 overflow-y-auto flex flex-col gap-1"></div>
+    </div>
+  </div>
+
+  <div id="demo-toast" hidden role="status" class="fixed bottom-6 right-6 z-50 max-w-sm px-4 py-3 rounded-md bg-surface-container-lowest border border-outline-variant shadow-lg font-body text-body-md text-on-surface"></div>
+
+  <script>
+    (function () {
+      const heroCanvas = document.getElementById('hero-orbital-canvas');
+      if (heroCanvas) {
+        const ctx = heroCanvas.getContext('2d');
+        let width, height;
+        let mouseX = 0.72, mouseY = 0.45;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = heroCanvas.offsetWidth;
+          height = heroCanvas.offsetHeight;
+          heroCanvas.width = width * dpr;
+          heroCanvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        const rings = [110, 175, 245, 320, 400, 485];
+        const particles = [
+          { ring: 1, angle: 0.4, speed: 0.0045 },
+          { ring: 2, angle: 2.3, speed: -0.0032 },
+          { ring: 3, angle: 4.1, speed: 0.0024 },
+          { ring: 4, angle: 1.2, speed: 0.0018 }
+        ];
+
+        function draw() {
+          ctx.clearRect(0, 0, width, height);
+          const cx = width * (width < 768 ? 0.5 : 0.72) + (mouseX - 0.72) * 18;
+          const cy = height * 0.48 + (mouseY - 0.45) * 12;
+
+          const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 380);
+          grad.addColorStop(0, 'rgba(109, 40, 217, 0.075)');
+          grad.addColorStop(0.55, 'rgba(109, 40, 217, 0.025)');
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, width, height);
+
+          rings.forEach((r, idx) => {
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, r * 1.15, r * 0.78, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(17, 24, 39, ${0.055 - idx * 0.006})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          });
+
+          particles.forEach((p) => {
+            if (!reducedMotion) p.angle += p.speed;
+            const r = rings[p.ring];
+            const px = cx + Math.cos(p.angle) * r * 1.15;
+            const py = cy + Math.sin(p.angle) * r * 0.78;
+            ctx.beginPath();
+            ctx.arc(px, py, 3, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(109, 40, 217, 0.55)';
+            ctx.fill();
+          });
+
+          if (!reducedMotion) requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', resize);
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX / window.innerWidth;
+          mouseY = e.clientY / window.innerHeight;
+        });
+        resize();
+        draw();
+      }
+
+      const modelsByModality = {
+        text: [
+          { name: 'DeepSeek V4.1 Flash 1017', slug: 'deepseek/deepseek-v4.1-flash-1017', vol: '92.7T', delta: '+11%', up: true, icon: 'bolt' },
+          { name: 'GLM 5.3 Flash', slug: 'z-ai/glm-5.3-flash', vol: '15.5T', delta: '+13%', up: true, icon: 'memory' },
+          { name: 'DeepSeek V4.1 Flash', slug: 'deepseek/deepseek-v4.1-flash', vol: '13.6T', delta: '-4%', up: false, icon: 'bolt' },
+          { name: 'Claude Opus 5.5', slug: 'anthropic/claude-opus-5.5', vol: '12.1T', delta: '+14%', up: true, icon: 'neurology' },
+          { name: 'GPT-6 Luna', slug: 'openai/gpt-6-luna', vol: '9.6T', delta: '+16%', up: true, icon: 'adjust' },
+          { name: 'Kimi K3.1 Pro', slug: 'moonshotai/kimi-k3.1-pro', vol: '8.9T', delta: '+67%', up: true, icon: 'lens_blur' }
+        ],
+        image: [
+          { name: 'Flux 2.4 Ultra', slug: 'black-forest/flux-2.4-ultra', vol: '4.8B', delta: '+24%', up: true, icon: 'image' },
+          { name: 'Imagen 4.2 Studio', slug: 'google/imagen-4.2-studio', vol: '3.2B', delta: '+18%', up: true, icon: 'auto_awesome' },
+          { name: 'Recraft V4 Vector', slug: 'recraft/recraft-v4-vector', vol: '1.9B', delta: '+9%', up: true, icon: 'draw' },
+          { name: 'GPT-Image 2', slug: 'openai/gpt-image-2', vol: '1.5B', delta: '+31%', up: true, icon: 'palette' },
+          { name: 'Seedream 3.1', slug: 'bytedance/seedream-3.1', vol: '940M', delta: '-2%', up: false, icon: 'photo_spark' },
+          { name: 'Ideogram 3.5', slug: 'ideogram/ideogram-3.5', vol: '810M', delta: '+12%', up: true, icon: 'text_fields' }
+        ],
+        video: [
+          { name: 'Veo 3.5 Pro', slug: 'google/veo-3.5-pro', vol: '612M', delta: '+42%', up: true, icon: 'videocam' },
+          { name: 'Sora 2 Turbo', slug: 'openai/sora-2-turbo', vol: '490M', delta: '+19%', up: true, icon: 'movie' },
+          { name: 'Kling 2.6 Motion', slug: 'kuaishou/kling-2.6-motion', vol: '380M', delta: '+27%', up: true, icon: 'animation' },
+          { name: 'Runway Gen-4.5', slug: 'runway/gen-4.5', vol: '295M', delta: '+6%', up: true, icon: 'film' },
+          { name: 'Luma Ray 3', slug: 'luma/ray-3', vol: '210M', delta: '-3%', up: false, icon: 'motion_blur' },
+          { name: 'Hailuo 2.2 HD', slug: 'minimax/hailuo-2.2-hd', vol: '175M', delta: '+15%', up: true, icon: 'smart_display' }
+        ],
+        speech: [
+          { name: 'ElevenLabs Flash v3', slug: 'elevenlabs/flash-v3', vol: '2.1B', delta: '+16%', up: true, icon: 'graphic_eq' },
+          { name: 'OpenAI Voice 2', slug: 'openai/voice-2-hd', vol: '1.4B', delta: '+11%', up: true, icon: 'record_voice_over' },
+          { name: 'Cartesia Sonic 3', slug: 'cartesia/sonic-3', vol: '920M', delta: '+29%', up: true, icon: 'waves' },
+          { name: 'Deepgram Aura 2', slug: 'deepgram/aura-2', vol: '610M', delta: '+7%', up: true, icon: 'mic' },
+          { name: 'PlayHT 3.5', slug: 'playht/play-3.5', vol: '410M', delta: '-5%', up: false, icon: 'campaign' },
+          { name: 'Kokoro 82M', slug: 'hexgrad/kokoro-82m', vol: '350M', delta: '+34%', up: true, icon: 'spatial_audio' }
+        ],
+        embeddings: [
+          { name: 'Text Embedding 4 Large', slug: 'openai/text-embedding-4-large', vol: '48.2T', delta: '+8%', up: true, icon: 'hub' },
+          { name: 'Voyage 3.5 Code', slug: 'voyageai/voyage-3.5-code', vol: '22.4T', delta: '+19%', up: true, icon: 'code' },
+          { name: 'Cohere Embed v4', slug: 'cohere/embed-v4', vol: '14.1T', delta: '+12%', up: true, icon: 'database' },
+          { name: 'BGE-M3 Pro', slug: 'baai/bge-m3-pro', vol: '9.8T', delta: '+5%', up: true, icon: 'lan' },
+          { name: 'Gemini Embedding 2', slug: 'google/gemini-embedding-2', vol: '7.6T', delta: '+14%', up: true, icon: 'scatter_plot' },
+          { name: 'Jina Embeddings v4', slug: 'jina/jina-embeddings-v4', vol: '5.1T', delta: '-1%', up: false, icon: 'schema' }
+        ],
+        rerank: [
+          { name: 'Cohere Rerank 4.0', slug: 'cohere/rerank-4.0', vol: '3.4T', delta: '+15%', up: true, icon: 'swap_vert' },
+          { name: 'Voyage Rerank 2.5', slug: 'voyageai/rerank-2.5', vol: '2.1T', delta: '+22%', up: true, icon: 'sort' },
+          { name: 'BGE Reranker Large', slug: 'baai/bge-reranker-large', vol: '1.2T', delta: '+9%', up: true, icon: 'filter_list' },
+          { name: 'Jina Reranker v3', slug: 'jina/reranker-v3', vol: '890B', delta: '+11%', up: true, icon: 'reorder' },
+          { name: 'MixedBread Rerank 2', slug: 'mixedbread/rerank-2', vol: '540B', delta: '+6%', up: true, icon: 'format_list_numbered' },
+          { name: 'ZeroEntropy Rank 1', slug: 'zeroentropy/rank-1', vol: '320B', delta: '+31%', up: true, icon: 'trending_up' }
+        ],
+        audio: [
+          { name: 'GPT-4o Audio Realtime', slug: 'openai/gpt-4o-audio', vol: '1.8T', delta: '+21%', up: true, icon: 'headphones' },
+          { name: 'Gemini 3.8 Native Audio', slug: 'google/gemini-3.8-audio', vol: '1.1T', delta: '+17%', up: true, icon: 'hearing' },
+          { name: 'Qwen2.5 Omni 72B', slug: 'qwen/qwen-2.5-omni', vol: '740B', delta: '+29%', up: true, icon: 'equalizer' },
+          { name: 'Kyutai Moshi 2', slug: 'kyutai/moshi-2', vol: '420B', delta: '+12%', up: true, icon: 'music_note' },
+          { name: 'Suno v4.5 Studio', slug: 'suno/suno-v4.5', vol: '310B', delta: '+8%', up: true, icon: 'audio_file' },
+          { name: 'Udio 2 Pro', slug: 'udio/udio-2-pro', vol: '215B', delta: '-2%', up: false, icon: 'album' }
+        ]
+      };
+
+      const grid = document.getElementById('model-cards-grid');
+      function renderModels(modality) {
+        const items = modelsByModality[modality] || modelsByModality.text;
+        grid.innerHTML = items.map(m => `
+          <a
+            href="../model-detail/ModelDetail.html?model=${encodeURIComponent(m.slug)}"
+            data-component-id="card-interactive"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex items-center justify-between gap-4 transition-colors duration-state-change ease-state-change hover:border-outline hover:bg-surface-container-low"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md ${m.up ? 'text-primary' : 'text-on-surface'}" aria-hidden="true">${m.icon}</span>
+              </div>
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">${m.name}</h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">${m.slug}</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0 tabular-nums">
+              <div data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">${m.vol}</div>
+              <div data-design-text-token="label-sm" class="font-label text-label-sm ${m.up ? 'text-on-success-container' : 'text-on-error-container'}">${m.delta}</div>
+            </div>
+          </a>
+        `).join('');
+      }
+
+      const modalityTabs = document.querySelectorAll('.modality-tab');
+      modalityTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          modalityTabs.forEach(t => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('border-primary', 'text-primary');
+            t.classList.add('border-transparent', 'text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('border-primary', 'text-primary');
+          tab.classList.remove('border-transparent', 'text-on-surface-variant');
+          renderModels(tab.dataset.modality);
+        });
+      });
+      renderModels('text');
+
+      const uptimeContainer = document.getElementById('uptime-matrix');
+      const providers = [
+        { name: 'Anthropic', outages: [4, 5, 19, 20, 21] },
+        { name: 'Amazon Bedrock', outages: [12, 13, 14, 15, 27] },
+        { name: 'Google Vertex', outages: [24, 25, 26, 27] }
+      ];
+      if (uptimeContainer) {
+        uptimeContainer.innerHTML = providers.map(p => {
+          const bars = Array.from({ length: 32 }, (_, i) => {
+            const isDown = p.outages.includes(i);
+            return `<span class="h-4 rounded-sm ${isDown ? 'bg-error' : 'bg-success/80'}" title="${p.name}: ${isDown ? '触发限流或异常' : '运行正常'}"></span>`;
+          }).join('');
+          return `
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-success"></span><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">${p.name}</span></div>
+              <div class="grid gap-1" style="grid-template-columns: repeat(32, minmax(0, 1fr));">${bars}</div>
+            </div>
+          `;
+        }).join('');
+      }
+      const nexusBar = document.getElementById('nexus-uptime-bar');
+      if (nexusBar) {
+        nexusBar.innerHTML = Array.from({ length: 32 }, () =>
+          `<span class="h-4 rounded-sm bg-success" title="NexusRoute: 自动故障转移保障 100% 连续可用"></span>`
+        ).join('');
+      }
+
+      const usageCanvas = document.getElementById('usage-chart-canvas');
+      if (usageCanvas) {
+        const uctx = usageCanvas.getContext('2d');
+        function drawUsageChart() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = usageCanvas.offsetWidth;
+          const h = usageCanvas.offsetHeight;
+          usageCanvas.width = w * dpr;
+          usageCanvas.height = h * dpr;
+          uctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          uctx.clearRect(0, 0, w, h);
+
+          const days = 14;
+          const gap = 8;
+          const barW = (w - gap * (days - 1)) / days;
+          const series = [
+            [28, 34, 30, 42, 46, 38, 44, 52, 48, 56, 62, 58, 66, 74],
+            [18, 22, 24, 20, 26, 28, 25, 30, 32, 29, 34, 36, 38, 40],
+            [12, 10, 14, 16, 15, 18, 20, 17, 19, 22, 21, 24, 22, 25],
+            [6, 8, 7, 9, 8, 10, 9, 11, 10, 12, 11, 13, 12, 14]
+          ];
+          const colors = ['#6D28D9', '#059669', '#D97706', '#DC2626'];
+          const maxTotal = 160;
+
+          for (let d = 0; d < days; d++) {
+            let yOffset = h;
+            const x = d * (barW + gap);
+            for (let s = 0; s < series.length; s++) {
+              const segH = (series[s][d] / maxTotal) * (h - 8);
+              yOffset -= segH;
+              uctx.fillStyle = colors[s];
+              uctx.beginPath();
+              uctx.roundRect(x, yOffset, barW, Math.max(segH - 1.5, 1), 2);
+              uctx.fill();
+            }
+          }
+        }
+        window.addEventListener('resize', drawUsageChart);
+        drawUsageChart();
+      }
+
+      document.querySelectorAll('.policy-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('aria-checked') !== 'true';
+          btn.setAttribute('aria-checked', String(next));
+          const thumb = btn.querySelector('span');
+          if (next) {
+            btn.classList.remove('bg-surface-container-high');
+            btn.classList.add('bg-primary');
+            thumb.classList.remove('translate-x-0', 'bg-surface-container-lowest');
+            thumb.classList.add('translate-x-5', 'bg-on-primary');
+          } else {
+            btn.classList.add('bg-surface-container-high');
+            btn.classList.remove('bg-primary');
+            thumb.classList.add('translate-x-0', 'bg-surface-container-lowest');
+            thumb.classList.remove('translate-x-5', 'bg-on-primary');
+          }
+        });
+      });
+
+      document.querySelectorAll('.region-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.region-tab').forEach(t => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-primary-container', 'text-on-primary-container');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-primary-container', 'text-on-primary-container');
+          tab.classList.remove('text-on-surface-variant');
+        });
+      });
+
+      const copyBtn = document.getElementById('copy-agent-cmd');
+      const copyLabel = document.getElementById('copy-agent-label');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', () => {
+          if (navigator.clipboard) navigator.clipboard.writeText('npx nexusroute-cli init').catch(() => {});
+          copyLabel.textContent = '已复制 CLI 命令';
+          setTimeout(() => { copyLabel.textContent = '命令行快速接入'; }, 1800);
+        });
+      }
+
+      const searchModal = document.getElementById('search-modal');
+      const openSearchBtn = document.getElementById('open-search-btn');
+      const closeSearchBtn = document.getElementById('close-search-btn');
+      const modalInput = document.getElementById('modal-search-input');
+      const modalResults = document.getElementById('modal-search-results');
+
+      const searchableModels = [
+        { name: 'DeepSeek V4.1 Flash', slug: 'deepseek/deepseek-v4.1-flash', vol: '92.4T / 周' },
+        { name: 'Claude Opus 5.5', slug: 'anthropic/claude-opus-5.5', vol: '12.1T / 周' },
+        { name: 'GPT-6 Luna', slug: 'openai/gpt-6-luna', vol: '9.6T / 周' },
+        { name: 'Gemini 3.8 Pro', slug: 'google/gemini-3.8-pro', vol: '8.4T / 周' },
+        { name: 'Claude Sonnet 5.2', slug: 'anthropic/claude-sonnet-5.2', vol: '7.9T / 周' },
+        { name: 'Gemini 3.8 Flash', slug: 'google/gemini-3.8-flash', vol: '6.5T / 周' }
+      ];
+
+      function renderSearchModal(query = '') {
+        const q = query.trim().toLowerCase();
+        const matches = searchableModels.filter(m => !q || m.name.toLowerCase().includes(q) || m.slug.toLowerCase().includes(q));
+        if (matches.length === 0) {
+          modalResults.innerHTML = `<a href="../models/ModelsCatalog.html" class="px-3 py-3 rounded hover:bg-surface-container-low text-center font-body text-body-md text-on-surface-variant">未在快捷列表中找到 "${query}"，点击前往模型广场查看全部 700+ 模型 →</a>`;
+          return;
+        }
+        modalResults.innerHTML = matches.map(m => `
+          <a href="../model-detail/ModelDetail.html?model=${encodeURIComponent(m.slug)}" class="px-3 py-2 rounded hover:bg-surface-container-low flex items-center justify-between">
+            <div><div class="font-title text-title-md text-on-surface">${m.name}</div><div class="font-mono text-mono-sm text-on-surface-variant">${m.slug}</div></div>
+            <span class="font-mono text-mono-sm text-on-success-container">${m.vol}</span>
+          </a>
+        `).join('');
+      }
+
+      function openSearch() { searchModal.hidden = false; renderSearchModal(modalInput.value); modalInput.focus(); }
+      function closeSearch() { searchModal.hidden = true; }
+      if (openSearchBtn) openSearchBtn.addEventListener('click', openSearch);
+      if (closeSearchBtn) closeSearchBtn.addEventListener('click', closeSearch);
+      if (modalInput) modalInput.addEventListener('input', (e) => renderSearchModal(e.target.value));
+      if (searchModal) searchModal.addEventListener('click', (e) => { if (e.target === searchModal) closeSearch(); });
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+        else if (e.key === 'Escape' && !searchModal.hidden) { closeSearch(); }
+      });
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const open = drawer.hidden;
+          drawer.hidden = !open;
+          menuBtn.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      const toastEl = document.getElementById('demo-toast');
+      let toastTimer;
+      document.querySelectorAll('[data-demo-toast]').forEach(el => {
+        el.addEventListener('click', () => {
+          if (!toastEl) return;
+          toastEl.textContent = el.dataset.demoToast;
+          toastEl.hidden = false;
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => { toastEl.hidden = true; }, 3200);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
