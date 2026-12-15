@@ -49,7 +49,7 @@ function home(){
   return `<section class="hero"><div class="wrap">
     <div class="art" aria-hidden="true"><img src="/gateway.webp" width="1536" height="1024" alt="" fetchpriority="high"></div>
     <div class="headline"><h1>一个 API，<br>连接主流模型。</h1>
-    <p>统一的 OpenAI 兼容接口。<br>目标价为官网标准价的 ${(publicInfo?.bp??defaultBasisPoints)/1000} 折。</p>
+    <p>统一接口，按需切换模型。<br>目标价为官网标准价的 ${(publicInfo?.bp??defaultBasisPoints)/1000} 折。</p>
     <div class="buttons">${button(paths.models,'探索模型','blue',null)}${button(paths.docs,'接入文档','plain','chevron-right')}</div></div>
   </div></section>
   <section class="wrap section"><div class="row heading"><h2>精选模型</h2><a href="${paths.models}">查看全部 ${i('chevron-right',16)}</a></div><div class="spotlight">${grid(models.slice(0,6))}</div>${hint()}</section>
@@ -331,3 +331,4 @@ if(page==='home'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
     })
   },{passive:true})
 }
+
