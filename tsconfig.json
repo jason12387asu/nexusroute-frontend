@@ -1,0 +1,2 @@
+{"compilerOptions":{"allowJs":true,"checkJs":true,"noEmit":true,"types":["node"],"target":"ES2023","module":"NodeNext","strict":false,"skipLibCheck":true},"include":["db.js","prices.js","catalog.js","gateway.js","auth.js","backup.js","commerce.js","server.js"]}
+

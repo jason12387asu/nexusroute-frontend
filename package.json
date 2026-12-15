@@ -1,0 +1,27 @@
+{
+  "name": "che-api-portal",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.10"
+  },
+  "scripts": {
+    "build": "node check.mjs && node build.mjs",
+    "start": "node server.js",
+    "lint": "eslint *.js *.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test --test-concurrency=1 unit.test.js integration.test.js",
+    "e2e": "node e2e.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.7",
+    "stripe": "^23.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "playwright-core": "^1.66.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2"
+  }
+}

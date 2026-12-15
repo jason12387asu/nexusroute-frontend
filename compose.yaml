@@ -1,27 +1,30 @@
-name: cheshushu
+name: cheshushu-commercial
 services:
-  gateway:
-    image: calciumion/new-api:v1.0.0-rc.52
-    restart: unless-stopped
-    ports: ["127.0.0.1:3000:3000"]
-    volumes: ["./data:/data"]
+  app:
+    build: .
+    env_file: .env
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=64m,noexec,nosuid"]
     environment:
-      SQLITE_PATH: /data/new-api.db
-      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
-      TZ: Asia/Shanghai
-  web:
-    build:
-      context: .
-      args:
-        PUBLIC_GATEWAY: https://${API_HOST:?Set API_HOST}
-        PUBLIC_MODE: ${PUBLIC_MODE:-preview}
+      BACKUP_DIR: /backups
+      TRUST_PROXY: "yes"
+      DB_FILE: /data/che.sqlite
+      HOST: 0.0.0.0
+      PORT: "4174"
     restart: unless-stopped
-    ports: ["80:80", "443:443"]
+    volumes: ["wallet:/data","archives:/backups"]
+  edge:
+    image: caddy:2-alpine
+    restart: unless-stopped
     environment:
       SITE_HOST: ${SITE_HOST:?Set SITE_HOST}
-      API_HOST: ${API_HOST}
-    volumes: ["tls:/data", "caddyconfig:/config"]
-    depends_on: [gateway]
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "tls:/data", "caddyconfig:/config"]
 volumes:
+  wallet:
+  archives:
   tls:
   caddyconfig:

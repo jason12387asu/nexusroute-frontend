@@ -3,7 +3,7 @@ import {reference,mergePricing,estimate} from './catalog.js'
 assert.equal(new Set(reference.map(m=>m.id)).size,reference.length)
 for(const m of reference){
   assert.ok(m.source.startsWith('https://'))
-  assert.ok(Math.abs(estimate(m.price,155000,40000)-estimate(m.official,155000,40000)*0.15)<1e-8)
+  assert.ok(Math.abs(estimate(m.price,155000,40000)-estimate(m.official,155000,40000)*0.128)<1e-8)
 }
 assert.equal(estimate([2,3],0,0),0)
 for(const bad of [-1,NaN,Infinity,1.1,1e13])assert.equal(estimate([2,3],bad,0),null)

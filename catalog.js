@@ -1,6 +1,7 @@
 // Standard non-cached USD per million text tokens. Reconfirm before enabling a route.
 export const reviewed = '2026-12-16'
-export const ratio = 0.15
+export const defaultBasisPoints = 1280
+export const ratio = defaultBasisPoints/10000
 export const providers = {
   openai: ['OpenAI','https://developers.openai.com/api/docs/pricing','Standard 短上下文，单次输入 ≤ 272K'],
   claude: ['Anthropic','https://platform.claude.com/docs/en/about-claude/pricing','全球标准推理价'],
@@ -10,6 +11,7 @@ export const providers = {
   grok: ['xAI','https://docs.x.ai/developers/models','标准文本价格'],
   zhipu: ['Z.ai','https://docs.z.ai/guides/overview/pricing','国际站文本价格']
 }
+/** @type {Array<[string,string,string,number,number,string,string,string,string?]>} */
 const rows = [
   ['openai','GPT-6.3 Astra','gpt-6.3-astra',8,40,'1.05M','推理 编程 视觉','适合复杂工程开发、视觉设计与多步骤研究。'],
   ['claude','Claude Opus 5.5','claude-opus-5-5',4,20,'1M','编程 推理 智能体','适合跨文件重构和需要持续推理的长任务。'],
@@ -49,7 +51,7 @@ export function mergePricing(payload) {
     const plain=row.quota_type===0 && (!row.billing_mode||row.billing_mode==='ratio')&&!row.billing_expr&&!row.billing_plugin_variants?.length&&
        [rate,row.model_ratio,row.completion_ratio].every(x=>Number.isFinite(x)&&x>=0)
     const input=2*rate*row.model_ratio
-    const model=list.get(id)||{id,brand:'other',name:id,provider:'车叔叔 API',context:'—',tags:['对话'],description:'使用默认分组的 Chat Completions 接口。'}
+    const model=list.get(id)||{id,brand:'other',name:id,provider:'车叔叔 API',source:undefined,scope:undefined,official:undefined,context:'—',tags:['对话'],description:'使用默认分组的 Chat Completions 接口。'}
     list.set(id,{...model,live:true,price:plain?[input,input*row.completion_ratio]:null})
   }
   return Array.from(list.values()).sort((a,b)=>Number(b.live)-Number(a.live))
