@@ -185,7 +185,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Model Hero Header -->
       <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="flex items-start gap-4">
-          <div class="w-12 h-12 rounded-md bg-surface-container-lowest border border-outline-variant flex items-center justify-center shrink-0 text-on-surface">
+          <div id="model-hero-icon" class="w-12 h-12 rounded-md bg-surface-container-lowest border border-outline-variant flex items-center justify-center shrink-0 text-on-surface">
             <svg width="24" height="24" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3L16 17H13.2L10 9.4L6.8 17H4L10 3Z" fill="currentColor"></path></svg>
           </div>
           <div class="flex flex-col gap-1.5">
@@ -405,6 +405,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       }
 
+
+      const heroIcons = { 'OpenAI': 'https://openai.com/favicon.ico', 'Anthropic': 'https://cdn.simpleicons.org/anthropic', 'Google': 'https://cdn.simpleicons.org/googlegemini', 'DeepSeek': 'https://cdn.simpleicons.org/deepseek', 'Alibaba': 'https://cdn.simpleicons.org/qwen', 'xAI': 'https://cdn.simpleicons.org/x', 'Zhipu': 'https://www.google.com/s2/favicons?domain=zhipuai.cn&sz=64' };
+      const heroIconEl = document.getElementById('model-hero-icon');
+      if (heroIconEl && heroIcons[activeModel.provider]) heroIconEl.innerHTML = `<img src="${heroIcons[activeModel.provider]}" alt="${activeModel.provider} 官方图标" width="28" height="28">`;
       const canvas = document.getElementById('benchmark-canvas');
       if (canvas) {
         const ctx = canvas.getContext('2d');
