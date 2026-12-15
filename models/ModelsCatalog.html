@@ -204,7 +204,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <option value="OpenAI">OpenAI</option>
               <option value="DeepSeek">DeepSeek</option>
               <option value="Google">Google</option>
-              <option value="Meta">Meta</option>
+              <option value="Alibaba">Alibaba</option>
+              <option value="Zhipu">Zhipu</option>
               <option value="xAI">xAI</option>
             </select>
 
@@ -223,7 +224,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-outline-variant">
-          <button type="button" data-cap="all" class="cap-pill px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm transition-colors">全部模型 (9)</button>
+          <button type="button" data-cap="all" class="cap-pill px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm transition-colors">全部模型 (12)</button>
           <button type="button" data-cap="深度推理" class="cap-pill px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors">深度推理</button>
           <button type="button" data-cap="多模态视觉" class="cap-pill px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors">多模态视觉</button>
           <button type="button" data-cap="代码生成" class="cap-pill px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors">代码生成</button>
@@ -233,7 +234,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <div class="flex items-center justify-between">
-        <span id="results-count" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">共显示 9 / 9 个模型</span>
+        <span id="results-count" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">共显示 12 / 12 个模型</span>
         <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">计费单位：¥ / 每百万 Tokens（价格）</span>
       </div>
 
@@ -305,15 +306,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       const sampleModels = [
-        { name: 'Claude Opus 5.5', provider: 'Anthropic', slug: 'anthropic/claude-opus-5.5', context: 200, contextLabel: '200k', inPrice: 21.60, outPrice: 108.00, latency: 0.42, tps: 98, score: 91.4, caps: ['深度推理', '多模态视觉', '代码生成', '工具调用'] },
-        { name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', slug: 'deepseek/deepseek-v4.1-flash', context: 128, contextLabel: '128k', inPrice: 1.00, outPrice: 2.00, latency: 0.24, tps: 184, score: 86.8, caps: ['代码生成', '高吞吐', '工具调用'] },
-        { name: 'GPT-6 Luna', provider: 'OpenAI', slug: 'openai/gpt-6-luna', context: 256, contextLabel: '256k', inPrice: 18.00, outPrice: 72.00, latency: 0.36, tps: 126, score: 90.9, caps: ['深度推理', '多模态视觉', '代码生成', '工具调用'] },
-        { name: 'Gemini 3.8 Pro', provider: 'Google', slug: 'google/gemini-3.8-pro', context: 1000, contextLabel: '1M', inPrice: 9.00, outPrice: 36.00, latency: 0.39, tps: 142, score: 89.6, caps: ['多模态视觉', '深度推理', '工具调用', '高吞吐'] },
-        { name: 'Grok 4.7', provider: 'xAI', slug: 'xai/grok-4.7', context: 128, contextLabel: '128k', inPrice: 14.40, outPrice: 57.60, latency: 0.31, tps: 138, score: 88.2, caps: ['深度推理', '代码生成', '高吞吐'] },
-        { name: 'Llama 4 Maverick 400B', provider: 'Meta', slug: 'meta-llama/llama-4-maverick', context: 128, contextLabel: '128k', inPrice: 2.50, outPrice: 5.00, latency: 0.28, tps: 165, score: 87.1, caps: ['代码生成', '高吞吐', '工具调用'] },
-        { name: 'Claude Sonnet 5.2', provider: 'Anthropic', slug: 'anthropic/claude-sonnet-5.2', context: 200, contextLabel: '200k', inPrice: 10.80, outPrice: 54.00, latency: 0.29, tps: 148, score: 89.8, caps: ['代码生成', '多模态视觉', '工具调用', '高吞吐'] },
-        { name: 'Gemini 3.8 Flash', provider: 'Google', slug: 'google/gemini-3.8-flash', context: 1000, contextLabel: '1M', inPrice: 0.72, outPrice: 2.88, latency: 0.19, tps: 240, score: 84.5, caps: ['多模态视觉', '高吞吐', '工具调用'] },
-        { name: 'o4-mini Reasoning', provider: 'OpenAI', slug: 'openai/o4-mini-reasoning', context: 128, contextLabel: '128k', inPrice: 7.90, outPrice: 31.60, latency: 0.65, tps: 110, score: 90.2, caps: ['深度推理', '代码生成'] }
+        { name: 'GPT-6.3 Astra', provider: 'OpenAI', slug: 'openai/gpt-6.3-astra', context: 1050, contextLabel: '1.05M', inPrice: 57.60, outPrice: 288.00, latency: 0.48, tps: 92, score: 96.2, caps: ['深度推理', '多模态视觉', '代码生成', '工具调用'] },
+        { name: 'Claude Fable 5.2', provider: 'Anthropic', slug: 'anthropic/claude-fable-5.2', context: 1000, contextLabel: '1M', inPrice: 57.60, outPrice: 288.00, latency: 0.52, tps: 88, score: 96.8, caps: ['深度推理', '代码生成', '工具调用', '多模态视觉'] },
+        { name: 'Gemini 4 Neon', provider: 'Google', slug: 'google/gemini-4-neon', context: 1000, contextLabel: '1M', inPrice: 21.60, outPrice: 108.00, latency: 0.38, tps: 150, score: 95.1, caps: ['多模态视觉', '深度推理', '代码生成', '高吞吐'] },
+        { name: 'GPT-6.2 Sol', provider: 'OpenAI', slug: 'openai/gpt-6.2-sol', context: 1000, contextLabel: '1M', inPrice: 14.40, outPrice: 72.00, latency: 0.34, tps: 138, score: 93.4, caps: ['深度推理', '代码生成', '工具调用', '高吞吐'] },
+        { name: 'Claude Opus 5.5', provider: 'Anthropic', slug: 'anthropic/claude-opus-5.5', context: 1000, contextLabel: '1M', inPrice: 28.80, outPrice: 144.00, latency: 0.42, tps: 98, score: 92.6, caps: ['深度推理', '多模态视觉', '代码生成', '工具调用'] },
+        { name: 'Gemini 4 Carbon', provider: 'Google', slug: 'google/gemini-4-carbon', context: 1000, contextLabel: '1M', inPrice: 28.80, outPrice: 144.00, latency: 0.40, tps: 132, score: 93.0, caps: ['多模态视觉', '深度推理', '工具调用'] },
+        { name: 'Claude Sonnet 5.5', provider: 'Anthropic', slug: 'anthropic/claude-sonnet-5.5', context: 1000, contextLabel: '1M', inPrice: 14.40, outPrice: 72.00, latency: 0.29, tps: 152, score: 91.8, caps: ['代码生成', '多模态视觉', '工具调用', '高吞吐'] },
+        { name: 'Grok 4.7', provider: 'xAI', slug: 'xai/grok-4.7', context: 2000, contextLabel: '2M', inPrice: 14.40, outPrice: 43.20, latency: 0.31, tps: 145, score: 89.5, caps: ['深度推理', '代码生成', '高吞吐'] },
+        { name: 'Qwen4 Max', provider: 'Alibaba', slug: 'qwen/qwen4-max', context: 1000, contextLabel: '1M', inPrice: 10.80, outPrice: 32.40, latency: 0.33, tps: 128, score: 90.7, caps: ['深度推理', '代码生成', '工具调用', '多模态视觉'] },
+        { name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', slug: 'deepseek/deepseek-v4.1-flash', context: 1000, contextLabel: '1M', inPrice: 2.16, outPrice: 8.64, latency: 0.22, tps: 196, score: 88.9, caps: ['代码生成', '高吞吐', '工具调用'] },
+        { name: 'Gemini 4 Hydrogen', provider: 'Google', slug: 'google/gemini-4-hydrogen', context: 1000, contextLabel: '1M', inPrice: 10.80, outPrice: 54.00, latency: 0.27, tps: 176, score: 90.2, caps: ['多模态视觉', '高吞吐', '工具调用'] },
+        { name: 'GLM-5.4', provider: 'Zhipu', slug: 'zhipu/glm-5.4', context: 1000, contextLabel: '1M', inPrice: 7.20, outPrice: 28.80, latency: 0.30, tps: 140, score: 89.8, caps: ['深度推理', '代码生成', '工具调用'] }
       ];
 
       function providerIconSvg(provider) {
