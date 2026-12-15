@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>车叔叔 API — 定价与使用套餐</title>
+  <title>车叔叔 API — 充值与按量计费</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -146,7 +146,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="label-lg">API 密钥与账单</span>
         </a>
         <a href="PricingUsage.html" aria-current="page" class="font-label text-label-lg text-on-primary-container">
-          <span data-design-text-token="label-lg">定价与使用套餐</span>
+          <span data-design-text-token="label-lg">充值与按量计费</span>
         </a>
       </nav>
 
@@ -166,7 +166,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <a href="../playground/InteractivePlayground.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">对比实验室</a>
       <a href="../model-detail/ModelDetail.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">模型详情</a>
       <a href="../api-keys/ApiKeysBilling.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">API 密钥与账单</a>
-      <a href="PricingUsage.html" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg">定价与使用套餐</a>
+      <a href="PricingUsage.html" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg">充值与按量计费</a>
     </nav>
   </header>
 
@@ -177,7 +177,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="flex flex-col gap-2">
           <div class="flex flex-wrap items-center gap-2.5">
-            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">定价与使用套餐</h1>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">充值与按量计费</h1>
             <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant"></span>
           </div>
           <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-2xl">透明的人民币（¥）按量计费与阶梯订阅方案。所有方案均支持单一 API 接入 主流 模型，随时可在账单中心调整额度或绑定自有密钥。</p>
@@ -193,90 +193,90 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="flex flex-col gap-8">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch tabular-nums">
 
-          <!-- 免费体验版 -->
+          <!-- ¥10 体验充值 -->
           <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-6">
             <div class="flex flex-col gap-4">
               <div class="flex items-center justify-between">
-                <h2 class="font-title text-title-lg text-on-surface">免费体验版</h2>
-                <span class="px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">当前方案</span>
+                <h2 class="font-title text-title-lg text-on-surface">¥10 体验充值</h2>
+                <span class="px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">最低起充</span>
               </div>
               <div class="flex items-baseline gap-1">
-                <span class="font-headline text-headline-md text-on-surface">¥0</span>
-                <span class="font-body text-body-md text-on-surface-variant">/ 月</span>
+                <span class="font-headline text-headline-md text-on-surface">¥10</span>
+                <span class="font-body text-body-md text-on-surface-variant"> 一次性</span>
               </div>
               <p class="font-body text-body-md text-on-surface-variant text-balance">适合个人开发者快速验证提示词与接口连通性。</p>
               <ul class="flex flex-col gap-2.5 pt-2 border-t border-outline-variant font-body text-body-md text-on-surface">
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>包含额度：¥15 体验金</li>
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>支持模型：开源及轻量模型</li>
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>速率限制：20 RPM / 40K TPM</li>
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>上下文上限：最高 32k</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>到账余额：¥10，注册另送 ¥1.6 体验金</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>支持模型：全量模型，无限制</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>余额永不过期，用多少扣多少</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>适合：先验证连通性</li>
               </ul>
             </div>
-            <a href="../api-keys/ApiKeysBilling.html" class="w-full text-center px-4 py-2.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-lg text-on-surface hover:bg-surface-container transition-colors">当前使用中</a>
+            <a href="../api-keys/ApiKeysBilling.html" class="w-full text-center px-4 py-2.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-lg text-on-surface hover:bg-surface-container transition-colors">立即充值</a>
           </article>
 
-          <!-- 基础版 -->
+          <!-- ¥50 标准充值 -->
           <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-6">
             <div class="flex flex-col gap-4">
               <div class="flex items-center justify-between">
-                <h2 class="font-title text-title-lg text-on-surface">基础版</h2>
+                <h2 class="font-title text-title-lg text-on-surface">¥50 标准充值</h2>
               </div>
               <div class="flex items-baseline gap-1">
-                <span class="font-headline text-headline-md text-on-surface">¥98</span>
-                <span class="font-body text-body-md text-on-surface-variant">/ 月</span>
+                <span class="font-headline text-headline-md text-on-surface">¥50</span>
+                <span class="font-body text-body-md text-on-surface-variant"> 一次性</span>
               </div>
               <p class="font-body text-body-md text-on-surface-variant text-balance">适合中小型应用、独立项目与日常多模型调用。</p>
               <ul class="flex flex-col gap-2.5 pt-2 border-t border-outline-variant font-body text-body-md text-on-surface">
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>包含额度：¥110 推理额度</li>
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>支持模型：全量 主流 模型</li>
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>速率限制：120 RPM / 250K TPM</li>
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>上下文上限：最高 256k</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>到账余额：¥50</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>支持模型：全量模型，无限制</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>余额永不过期，用多少扣多少</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>适合：个人开发日常调用</li>
               </ul>
             </div>
-            <a href="../api-keys/ApiKeysBilling.html" class="w-full text-center px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-lg text-on-surface hover:bg-surface-container-low transition-colors">选择基础版</a>
+            <a href="../api-keys/ApiKeysBilling.html" class="w-full text-center px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-lg text-on-surface hover:bg-surface-container-low transition-colors">选择¥50 标准充值</a>
           </article>
 
-          <!-- 专业版 (Highlighted) -->
+          <!-- ¥100 充值 · 送 ¥5 (Highlighted) -->
           <article class="bg-surface-container-lowest border-2 border-primary rounded-md p-6 flex flex-col justify-between gap-6 shadow-sm">
             <div class="flex flex-col gap-4">
               <div class="flex items-center justify-between">
-                <h2 class="font-title text-title-lg text-on-surface">专业版</h2>
+                <h2 class="font-title text-title-lg text-on-surface">¥100 充值 · 送 ¥5</h2>
                 <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">最受欢迎</span>
               </div>
               <div class="flex items-baseline gap-1">
-                <span class="font-headline text-headline-md text-on-surface">¥398</span>
-                <span class="font-body text-body-md text-on-surface-variant">/ 月</span>
+                <span class="font-headline text-headline-md text-on-surface">¥100</span>
+                <span class="font-body text-body-md text-on-surface-variant"> 一次性</span>
               </div>
               <p class="font-body text-body-md text-on-surface-variant">为高并发生产环境、智能体团队与多路故障转移打造。</p>
               <ul class="flex flex-col gap-2.5 pt-2 border-t border-outline-variant font-body text-body-md text-on-surface">
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>包含额度：¥460 推理额度</li>
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>支持模型：全量模型 + 优先队列</li>
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>速率限制：600 RPM / 1.5M TPM</li>
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>上下文上限：1M+ 且支持 ZDR</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>到账余额：¥105（赠送 5%）</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>支持模型：全量模型，无限制</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>余额永不过期，用多少扣多少</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>适合：重度编程 / Agent 任务</li>
               </ul>
             </div>
-            <a href="../api-keys/ApiKeysBilling.html" class="w-full text-center px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">升级至专业版</a>
+            <a href="../api-keys/ApiKeysBilling.html" class="w-full text-center px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">升级至¥100 充值 · 送 ¥5</a>
           </article>
 
-          <!-- 企业版 -->
+          <!-- ¥500 充值 · 送 ¥60 -->
           <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-6">
             <div class="flex flex-col gap-4">
               <div class="flex items-center justify-between">
-                <h2 class="font-title text-title-lg text-on-surface">企业版</h2>
+                <h2 class="font-title text-title-lg text-on-surface">¥500 充值 · 送 ¥60</h2>
               </div>
               <div class="flex items-baseline gap-1">
-                <span class="font-headline text-headline-md text-on-surface">¥1,980</span>
-                <span class="font-body text-body-md text-on-surface-variant">/ 月起</span>
+                <span class="font-headline text-headline-md text-on-surface">¥500</span>
+                <span class="font-body text-body-md text-on-surface-variant"> 一次性</span>
               </div>
               <p class="font-body text-body-md text-on-surface-variant">面向大型组织，提供合规审计、专属 SLA 与区域路由。</p>
               <ul class="flex flex-col gap-2.5 pt-2 border-t border-outline-variant font-body text-body-md text-on-surface">
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>包含额度：¥2,400+ 定制配额</li>
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>支持模型：全量 + 私有部署端点</li>
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>速率限制：按需独享并发配额</li>
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>功能：SSO / SCIM、99.99% SLA</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>到账余额：¥560（赠送 12%）</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>另有 ¥200 送 ¥16、¥1,000 送 ¥150</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>可开发票，支持对公转账</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>适合：团队 / 企业长期使用</li>
               </ul>
             </div>
-            <a href="../api-keys/ApiKeysBilling.html" class="w-full text-center px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-lg text-on-surface hover:bg-surface-container-low transition-colors">联系企业顾问</a>
+            <a href="../api-keys/ApiKeysBilling.html" class="w-full text-center px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-lg text-on-surface hover:bg-surface-container-low transition-colors">立即充值</a>
           </article>
 
         </div>
@@ -286,11 +286,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <table class="w-full text-left border-collapse tabular-nums">
             <thead>
               <tr class="border-b border-outline-variant bg-surface-container-low">
-                <th class="py-3.5 px-6 font-label text-label-sm text-on-surface-variant">套餐能力对比</th>
-                <th class="py-3.5 px-4 font-label text-label-sm text-on-surface">免费体验版</th>
-                <th class="py-3.5 px-4 font-label text-label-sm text-on-surface">基础版</th>
-                <th class="py-3.5 px-4 font-label text-label-sm text-primary">专业版</th>
-                <th class="py-3.5 px-6 font-label text-label-sm text-on-surface">企业版</th>
+                <th class="py-3.5 px-6 font-label text-label-sm text-on-surface-variant">充值档位对比</th>
+                <th class="py-3.5 px-4 font-label text-label-sm text-on-surface">¥10 体验充值</th>
+                <th class="py-3.5 px-4 font-label text-label-sm text-on-surface">¥50 标准充值</th>
+                <th class="py-3.5 px-4 font-label text-label-sm text-primary">¥100 充值 · 送 ¥5</th>
+                <th class="py-3.5 px-6 font-label text-label-sm text-on-surface">¥500 充值 · 送 ¥60</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-outline-variant font-body text-body-md">
@@ -422,7 +422,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2">
             <div class="flex items-center gap-2 text-primary"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span><h3 class="font-title text-title-md text-on-surface">账单周期与结算</h3></div>
-            <p class="font-body text-body-md text-on-surface-variant">订阅套餐按自然月（每月 1 日 00:00）重置配额与速率统计；按量消费明细实时入账，并于次月 1 日生成月结电子凭证。</p>
+            <p class="font-body text-body-md text-on-surface-variant">本站为预付费按量计费：充值到账余额，每次调用按实际 Token 用量扣费，无月费、无会员。</p>
           </article>
 
           <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2">
@@ -442,7 +442,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2">
             <div class="flex items-center gap-2 text-primary"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span><h3 class="font-title text-title-md text-on-surface">退款与有效期说明</h3></div>
-            <p class="font-body text-body-md text-on-surface-variant">月度订阅套餐内包含的额度当月有效，不结转至下月；手动充值的现金余额长期有效，未消耗部分支持按协议申请原路退回。</p>
+            <p class="font-body text-body-md text-on-surface-variant">充值余额与赠送金额永不过期，未使用部分可在充值后 11 天内申请退款（扣除已用额度与支付手续费）。</p>
           </article>
         </div>
       </section>
@@ -470,7 +470,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">账单与套餐</h3>
         <a href="../api-keys/ApiKeysBilling.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">API 密钥与账单</a>
-        <a href="PricingUsage.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">定价与使用套餐</a>
+        <a href="PricingUsage.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">充值与按量计费</a>
       </div>
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">平台能力</h3>
@@ -496,14 +496,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       const models = [
-        { name: 'GPT-6.3 Astra', provider: 'OpenAI', inPrice: 18.00, outPrice: 72.00, context: '256k', type: '按量计费 · 支持缓存' },
-        { name: 'GPT-6.2 Sol', provider: 'OpenAI', inPrice: 7.90, outPrice: 31.60, context: '128k', type: '按量计费 · 推理计价' },
-        { name: 'Claude Opus 5.5', provider: 'Anthropic', inPrice: 21.60, outPrice: 108.00, context: '200k', type: '按量计费 · 支持缓存' },
-        { name: 'Claude Sonnet 5.5', provider: 'Anthropic', inPrice: 10.80, outPrice: 54.00, context: '200k', type: '按量计费 · 支持缓存' },
-        { name: 'Gemini 4 Neon', provider: 'Google', inPrice: 9.00, outPrice: 36.00, context: '1M', type: '按量计费 · 长上下文' },
-        { name: 'Gemini 4 Hydrogen', provider: 'Google', inPrice: 0.72, outPrice: 2.88, context: '1M', type: '按量计费 · 极速低价' },
-        { name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', inPrice: 1.00, outPrice: 2.00, context: '128k', type: '按量计费 · 自动缓存' },
-        { name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', inPrice: 3.80, outPrice: 14.50, context: '128k', type: '按量计费 · 深度推理' }
+        { name: 'GPT-6.3 Astra', provider: 'OpenAI', inPrice: 57.60, outPrice: 288.00, context: '1.05M', type: '按量计费 · 支持缓存' },
+        { name: 'Claude Fable 5.2', provider: 'Anthropic', inPrice: 57.60, outPrice: 288.00, context: '1M', type: '按量计费 · 支持缓存' },
+        { name: 'Gemini 4 Neon', provider: 'Google', inPrice: 21.60, outPrice: 108.00, context: '1M', type: '按量计费 · 长上下文' },
+        { name: 'Claude Opus 5.5', provider: 'Anthropic', inPrice: 28.80, outPrice: 144.00, context: '1M', type: '按量计费 · 支持缓存' },
+        { name: 'GPT-6.2 Sol', provider: 'OpenAI', inPrice: 14.40, outPrice: 72.00, context: '1M', type: '按量计费 · 推理计价' },
+        { name: 'Claude Sonnet 5.5', provider: 'Anthropic', inPrice: 14.40, outPrice: 72.00, context: '1M', type: '按量计费 · 支持缓存' },
+        { name: 'Kimi K3.1 Pro', provider: 'Moonshot', inPrice: 13.00, outPrice: 68.00, context: '1M', type: '按量计费 · 支持缓存' },
+        { name: 'Qwen4 Max', provider: 'Alibaba', inPrice: 10.80, outPrice: 32.40, context: '1M', type: '按量计费 · 工具调用' },
+        { name: 'Gemini 4 Hydrogen', provider: 'Google', inPrice: 10.80, outPrice: 54.00, context: '1M', type: '按量计费 · 极速低价' },
+        { name: 'GLM-5.4', provider: 'Zhipu', inPrice: 7.20, outPrice: 28.80, context: '1M', type: '按量计费 · 工具调用' },
+        { name: 'Step 5', provider: 'StepFun', inPrice: 7.00, outPrice: 20.00, context: '1M', type: '按量计费 · 支持缓存' },
+        { name: '豆包 Seed 2.1 Pro', provider: 'ByteDance', inPrice: 6.00, outPrice: 30.00, context: '1M', type: '按量计费 · 多模态' },
+        { name: '腾讯混元 Hy4', provider: 'Tencent', inPrice: 6.00, outPrice: 18.00, context: '1M', type: '按量计费 · 多模态' },
+        { name: 'MiniMax M4', provider: 'MiniMax', inPrice: 5.00, outPrice: 20.00, context: '1M', type: '按量计费 · 支持缓存' },
+        { name: '文心 ERNIE 5.1', provider: 'Baidu', inPrice: 4.00, outPrice: 18.00, context: '128K', type: '按量计费 · 深度推理' },
+        { name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', inPrice: 2.00, outPrice: 8.00, context: '1M', type: '按量计费 · 自动缓存' }
       ];
 
       const tbody = document.getElementById('pricing-tbody');
