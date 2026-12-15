@@ -1,0 +1,577 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusRoute — 模型详情</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6D28D9',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F3E8FF',
+        'on-primary-container': '#4C1D95',
+        'secondary': '#4B5563',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F7F8FA',
+        'on-secondary-container': '#111827',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#F1F3F6',
+        'surface-container-high': '#E5E7EB',
+        'on-surface': '#111827',
+        'on-surface-variant': '#4B5563',
+        'outline': '#6B7280',
+        'outline-variant': '#E5E7EB',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#1C1917',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-2.88px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: "MiSans", "Noto Sans SC", "Plus Jakarta Sans", sans-serif; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <!-- Shared Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+    <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="../home/NexusRouteHome.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="6" fill="#6D28D9"></rect>
+            <path d="M8.5 14C8.5 10.9624 10.9624 8.5 14 8.5C17.0376 8.5 19.5 10.9624 19.5 14C19.5 17.0376 17.0376 19.5 14 19.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+            <circle cx="14" cy="14" r="2.5" fill="#FFFFFF"></circle>
+            <path d="M19.5 14H22.5M5.5 14H8.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-tight">nexusroute</span>
+        </a>
+
+        <a href="../models/ModelsCatalog.html" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-outline transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">浏览模型</span>
+          <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded-sm bg-surface-container-low border border-outline-variant">⌘K</kbd>
+        </a>
+      </div>
+
+      <nav aria-label="主导航" class="hidden lg:flex items-center gap-5 whitespace-nowrap">
+        <a href="../home/NexusRouteHome.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">
+          <span data-design-text-token="label-lg">首页</span>
+        </a>
+        <a href="../models/ModelsCatalog.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">
+          <span data-design-text-token="label-lg">模型广场</span>
+        </a>
+        <a href="../playground/InteractivePlayground.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">
+          <span data-design-text-token="label-lg">对比实验室</span>
+        </a>
+        <a href="ModelDetail.html" aria-current="page" class="font-label text-label-lg text-on-primary-container">
+          <span data-design-text-token="label-lg">模型详情</span>
+        </a>
+        <a href="../api-keys/ApiKeysBilling.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">
+          <span data-design-text-token="label-lg">API 密钥与账单</span>
+        </a>
+        <a href="../pricing/PricingUsage.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">
+          <span data-design-text-token="label-lg">定价与使用套餐</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="../playground/InteractivePlayground.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">
+          <span data-design-text-token="label-lg">立即测试</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="打开导航菜单" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav-drawer" hidden aria-label="移动端导航" class="lg:hidden border-t border-outline-variant bg-surface px-page-margin py-3 flex flex-col gap-1">
+      <a href="../home/NexusRouteHome.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">首页</a>
+      <a href="../models/ModelsCatalog.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">模型广场</a>
+      <a href="../playground/InteractivePlayground.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">对比实验室</a>
+      <a href="ModelDetail.html" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg">模型详情</a>
+      <a href="../api-keys/ApiKeysBilling.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">API 密钥与账单</a>
+      <a href="../pricing/PricingUsage.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">定价与使用套餐</a>
+    </nav>
+  </header>
+
+  <main class="min-h-[1024px] py-10 lg:py-14" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-8">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="面包屑导航" class="flex items-center gap-2 font-label text-label-sm text-on-surface-variant">
+        <a href="../models/ModelsCatalog.html" class="hover:text-on-surface">模型广场</a>
+        <span>/</span>
+        <span>Anthropic</span>
+        <span>/</span>
+        <span class="font-mono text-on-surface">claude-opus-5.5</span>
+      </nav>
+
+      <!-- Model Hero Header -->
+      <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-md bg-surface-container-lowest border border-outline-variant flex items-center justify-center shrink-0 text-on-surface">
+            <svg width="24" height="24" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3L16 17H13.2L10 9.4L6.8 17H4L10 3Z" fill="currentColor"></path></svg>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-3">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Claude Opus 5.5</h1>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">原型示例规格</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <code data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">anthropic/claude-opus-5.5</code>
+              <button id="copy-slug-btn" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                <span id="copy-slug-text">复制模型 ID</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button id="fav-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-lg text-on-surface hover:bg-surface-container-low transition-colors">
+            <span id="fav-icon" class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">favorite</span>
+            <span id="fav-label">收藏模型</span>
+          </button>
+          <a href="../playground/InteractivePlayground.html" class="inline-flex items-center gap-2 px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            <span>在对比实验室中测试</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Key Metrics Strip -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">输入价格（示例）</span>
+          <span class="font-title text-title-lg text-on-surface">¥21.60 <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span></span>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">输出价格（示例）</span>
+          <span class="font-title text-title-lg text-on-surface">¥108.00 <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span></span>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">上下文窗口</span>
+          <span class="font-title text-title-lg text-on-surface">200,000 Tokens</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">中位吞吐速度</span>
+          <span class="font-title text-title-lg text-on-success-container">98 tok/s</span>
+        </div>
+      </section>
+
+      <!-- Main 12-Col Detail Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <div class="lg:col-span-8 flex flex-col gap-6">
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <h2 class="font-title text-title-lg text-on-surface">核心能力与模态支持</h2>
+            <p class="font-body text-body-md text-on-surface-variant">面向复杂多步智能体工作流、长文档综合分析及高精度结构化工具调用打造的旗舰级推理与编程模型。</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"><span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>文本与代码生成</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"><span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>多模态视觉输入</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"><span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>Function Calling 工具调用</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"><span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>结构化 JSON 输出</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm">Prompt Caching 提示词缓存</span>
+            </div>
+          </section>
+
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface">基准评测对比</h2>
+                <p class="font-label text-label-sm text-on-surface-variant">推理与代码基准测试示例得分（非实时评测）</p>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface"><span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>Claude Opus 5.5</span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-surface-container-high"></span>GPT-6 Luna</span>
+              </div>
+            </div>
+            <div class="w-full h-56">
+              <canvas id="benchmark-canvas" class="w-full h-full"></canvas>
+            </div>
+          </section>
+
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+            <header class="px-5 py-3 border-b border-outline-variant flex items-center justify-between gap-4 bg-surface-container-low/50">
+              <div class="flex items-center gap-2" role="tablist" aria-label="SDK 集成示例">
+                <button type="button" data-lang="ts" aria-selected="true" class="sdk-tab px-3 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-sm">TypeScript</button>
+                <button type="button" data-lang="py" aria-selected="false" class="sdk-tab px-3 py-1 rounded text-on-surface-variant font-label text-label-sm hover:text-on-surface">Python</button>
+                <button type="button" data-lang="curl" aria-selected="false" class="sdk-tab px-3 py-1 rounded text-on-surface-variant font-label text-label-sm hover:text-on-surface">cURL</button>
+              </div>
+              <button id="copy-code-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                <span id="copy-code-label">复制代码</span>
+              </button>
+            </header>
+            <pre id="sdk-code-block" class="p-5 font-mono text-mono-sm text-on-surface overflow-x-auto leading-relaxed"></pre>
+          </section>
+        </div>
+
+        <aside class="lg:col-span-4 flex flex-col gap-6">
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+            <header class="px-5 py-3.5 border-b border-outline-variant flex items-center justify-between">
+              <h2 class="font-title text-title-md text-on-surface">可用供应商节点</h2>
+              <span class="font-label text-label-sm text-on-success-container">支持故障转移</span>
+            </header>
+            <div class="divide-y divide-outline-variant tabular-nums">
+              <div class="p-4 flex items-center justify-between">
+                <div><div class="font-label text-label-lg text-on-surface">Anthropic Direct</div><div class="font-mono text-mono-sm text-on-surface-variant">0.42s TTFT · 98 tok/s</div></div>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">99.9%</span>
+              </div>
+              <div class="p-4 flex items-center justify-between">
+                <div><div class="font-label text-label-lg text-on-surface">Amazon Bedrock</div><div class="font-mono text-mono-sm text-on-surface-variant">0.48s TTFT · 91 tok/s</div></div>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">99.8%</span>
+              </div>
+              <div class="p-4 flex items-center justify-between">
+                <div><div class="font-label text-label-lg text-on-surface">Google Vertex</div><div class="font-mono text-mono-sm text-on-surface-variant">0.45s TTFT · 94 tok/s</div></div>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">99.9%</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-3 tabular-nums">
+            <h2 class="font-title text-title-md text-on-surface">模型参数规格</h2>
+            <div class="flex items-center justify-between py-1.5 border-b border-outline-variant">
+              <span class="font-body text-body-md text-on-surface-variant">最大输出长度</span>
+              <span class="font-mono text-mono-sm text-on-surface">32,768 Tokens</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-outline-variant">
+              <span class="font-body text-body-md text-on-surface-variant">零数据保留 (ZDR)</span>
+              <span class="font-label text-label-sm text-on-success-container">已支持</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-outline-variant">
+              <span class="font-body text-body-md text-on-surface-variant">发布日期</span>
+              <span class="font-label text-label-sm text-on-surface">2026年10月</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5">
+              <span class="font-body text-body-md text-on-surface-variant">授权协议</span>
+              <span class="font-label text-label-sm text-on-surface">闭源商业模型</span>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-outline-variant bg-surface py-14 mt-10">
+    <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-2 md:grid-cols-6 gap-8">
+      <div class="col-span-2 md:col-span-1 flex flex-col gap-3">
+        <a href="../home/NexusRouteHome.html" class="flex items-center gap-2">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#6D28D9"></rect><circle cx="14" cy="14" r="3" fill="#FFFFFF"></circle></svg>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">nexusroute</span>
+        </a>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">© 2026 NexusRoute</p>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">产品服务</h3>
+        <a href="../home/NexusRouteHome.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">首页</a>
+        <a href="../models/ModelsCatalog.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">模型广场</a>
+        <a href="../playground/InteractivePlayground.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">模型对比实验室</a>
+        <a href="ModelDetail.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">模型详情</a>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">账单与套餐</h3>
+        <a href="../api-keys/ApiKeysBilling.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">API 密钥与账单</a>
+        <a href="../pricing/PricingUsage.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">定价与使用套餐</a>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">平台能力</h3>
+        <a href="../home/NexusRouteHome.html#routing" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">自动路由</a>
+        <a href="../home/NexusRouteHome.html#usage" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">用量分析</a>
+        <a href="../home/NexusRouteHome.html#guardrails" class="font-body text-body-md text-on-surface-variant hover:text-on-surface">安全合规</a>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">开发者</h3>
+        <button type="button" data-demo-toast="开发文档与 SDK 指南需接入文档站点（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">API 参考</button>
+        <button type="button" data-demo-toast="实时服务状态监控需接入后端遥测接口（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">服务状态</button>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">社区与合规</h3>
+        <button type="button" data-demo-toast="公司简介与信任中心页面需接入官网内容系统（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">信任中心</button>
+        <button type="button" data-demo-toast="开源仓库与社区链接将在正式发布后开放" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">GitHub / Discord</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="demo-toast" hidden role="status" class="fixed bottom-6 right-6 z-50 max-w-sm px-4 py-3 rounded-md bg-surface-container-lowest border border-outline-variant shadow-lg font-body text-body-md text-on-surface"></div>
+
+  <script>
+    (function () {
+      const modelCatalog = {
+        'anthropic/claude-opus-5.5': { name: 'Claude Opus 5.5', provider: 'Anthropic', inPrice: '¥21.60', outPrice: '¥108.00', ctx: '200,000 Tokens', tps: '98 tok/s' },
+        'deepseek/deepseek-v4.1-flash': { name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', inPrice: '¥1.00', outPrice: '¥2.00', ctx: '128,000 Tokens', tps: '184 tok/s' },
+        'openai/gpt-6-luna': { name: 'GPT-6 Luna', provider: 'OpenAI', inPrice: '¥18.00', outPrice: '¥72.00', ctx: '256,000 Tokens', tps: '126 tok/s' },
+        'google/gemini-3.8-pro': { name: 'Gemini 3.8 Pro', provider: 'Google', inPrice: '¥9.00', outPrice: '¥36.00', ctx: '1,000,000 Tokens', tps: '142 tok/s' }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedSlug = params.get('model') || 'anthropic/claude-opus-5.5';
+      const activeSlug = modelCatalog[requestedSlug] ? requestedSlug : 'anthropic/claude-opus-5.5';
+      const activeModel = modelCatalog[activeSlug];
+
+      if (activeSlug !== 'anthropic/claude-opus-5.5') {
+        const h1 = document.querySelector('h1');
+        if (h1) h1.textContent = activeModel.name;
+        const codeSlug = document.querySelector('code[data-design-text-token="mono-md"]');
+        if (codeSlug) codeSlug.textContent = activeSlug;
+        const bcItems = document.querySelectorAll('nav[aria-label="面包屑导航"] span');
+        if (bcItems.length >= 4) {
+          bcItems[1].textContent = activeModel.provider;
+          bcItems[3].textContent = activeSlug.split('/')[1] || activeSlug;
+        }
+        const metricVals = document.querySelectorAll('main section.grid .font-title.text-title-lg');
+        if (metricVals.length >= 4) {
+          metricVals[0].innerHTML = `${activeModel.inPrice} <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span>`;
+          metricVals[1].innerHTML = `${activeModel.outPrice} <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span>`;
+          metricVals[2].textContent = activeModel.ctx;
+          metricVals[3].textContent = activeModel.tps;
+        }
+      }
+
+      const canvas = document.getElementById('benchmark-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        function drawBenchmarks() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = canvas.offsetWidth;
+          const h = canvas.offsetHeight;
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+
+          const suites = [
+            { label: 'SWE-bench', a: 74.2, b: 71.8 },
+            { label: 'GPQA Diamond', a: 78.6, b: 76.4 },
+            { label: 'MATH-500', a: 94.1, b: 92.8 },
+            { label: 'MMLU-Pro', a: 91.4, b: 90.9 }
+          ];
+
+          const padBottom = 28;
+          const chartH = h - padBottom - 16;
+          const groupW = w / suites.length;
+
+          ctx.strokeStyle = '#E5E7EB';
+          ctx.lineWidth = 1;
+          [0.25, 0.5, 0.75, 1].forEach(f => {
+            const y = 16 + chartH * (1 - f);
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(w, y);
+            ctx.stroke();
+          });
+
+          suites.forEach((s, i) => {
+            const cx = i * groupW + groupW / 2;
+            const barW = Math.min(28, groupW * 0.24);
+            const hA = (s.a / 100) * chartH;
+            const hB = (s.b / 100) * chartH;
+
+            ctx.fillStyle = '#6D28D9';
+            ctx.beginPath();
+            ctx.roundRect(cx - barW - 3, 16 + chartH - hA, barW, hA, 4);
+            ctx.fill();
+
+            ctx.fillStyle = '#CBD5E1';
+            ctx.beginPath();
+            ctx.roundRect(cx + 3, 16 + chartH - hB, barW, hB, 4);
+            ctx.fill();
+
+            ctx.fillStyle = '#4B5563';
+            ctx.font = '500 12px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(s.label, cx, h - 6);
+          });
+        }
+        window.addEventListener('resize', drawBenchmarks);
+        drawBenchmarks();
+      }
+
+      const snippets = {
+        ts: `import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://api.nexusroute.ai/v1",
+  apiKey: process.env.NEXUSROUTE_API_KEY,
+});
+
+const response = await client.chat.completions.create({
+  model: "${activeSlug}",
+  messages: [{ role: "user", content: "Explain token-bucket rate limiting." }],
+});`,
+        py: `from openai import OpenAI
+import os
+
+client = OpenAI(
+    base_url="https://api.nexusroute.ai/v1",
+    api_key=os.environ["NEXUSROUTE_API_KEY"],
+)
+
+response = client.chat.completions.create(
+    model="${activeSlug}",
+    messages=[{"role": "user", "content": "Explain token-bucket rate limiting."}],
+)`,
+        curl: `curl https://api.nexusroute.ai/v1/chat/completions \\
+  -H "Authorization: Bearer $NEXUSROUTE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "model": "${activeSlug}",
+    "messages": [{"role": "user", "content": "Explain token-bucket rate limiting."}]
+  }'`
+      };
+
+      const codeBlock = document.getElementById('sdk-code-block');
+      let currentLang = 'ts';
+      codeBlock.textContent = snippets.ts;
+
+      document.querySelectorAll('.sdk-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          currentLang = tab.dataset.lang;
+          codeBlock.textContent = snippets[currentLang];
+          document.querySelectorAll('.sdk-tab').forEach(t => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-primary-container', 'text-on-primary-container');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-primary-container', 'text-on-primary-container');
+          tab.classList.remove('text-on-surface-variant');
+        });
+      });
+
+      const favBtn = document.getElementById('fav-btn');
+      const favIcon = document.getElementById('fav-icon');
+      const favLabel = document.getElementById('fav-label');
+      favBtn.addEventListener('click', () => {
+        const next = favBtn.getAttribute('aria-pressed') !== 'true';
+        favBtn.setAttribute('aria-pressed', String(next));
+        if (next) {
+          favIcon.classList.remove('text-on-surface-variant');
+          favIcon.classList.add('text-error');
+          favIcon.style.fontVariationSettings = "'FILL' 1";
+          favLabel.textContent = '已收藏';
+        } else {
+          favIcon.classList.add('text-on-surface-variant');
+          favIcon.classList.remove('text-error');
+          favIcon.style.fontVariationSettings = "'FILL' 0";
+          favLabel.textContent = '收藏模型';
+        }
+      });
+
+      document.getElementById('copy-slug-btn').addEventListener('click', () => {
+        if (navigator.clipboard) navigator.clipboard.writeText(activeSlug).catch(() => {});
+        const el = document.getElementById('copy-slug-text');
+        el.textContent = '已复制';
+        setTimeout(() => { el.textContent = '复制模型 ID'; }, 1500);
+      });
+
+      document.getElementById('copy-code-btn').addEventListener('click', () => {
+        if (navigator.clipboard) navigator.clipboard.writeText(snippets[currentLang]).catch(() => {});
+        const el = document.getElementById('copy-code-label');
+        el.textContent = '已复制';
+        setTimeout(() => { el.textContent = '复制代码'; }, 1500);
+      });
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const open = drawer.hidden;
+          drawer.hidden = !open;
+          menuBtn.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      const toastEl = document.getElementById('demo-toast');
+      let toastTimer;
+      document.querySelectorAll('[data-demo-toast]').forEach(el => {
+        el.addEventListener('click', () => {
+          if (!toastEl) return;
+          toastEl.textContent = el.dataset.demoToast;
+          toastEl.hidden = false;
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => { toastEl.hidden = true; }, 3200);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
