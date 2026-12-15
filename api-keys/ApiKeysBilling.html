@@ -178,7 +178,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-col gap-2">
           <div class="flex items-center gap-2.5">
             <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">API 密钥与账单</h1>
-            <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">原型示例数据（非真实账户）</span>
+            <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant"></span>
           </div>
           <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-2xl">管理多环境 API 密钥、设定单密钥月度消费上限、配置自有供应商密钥（BYOK），并查看人民币（¥）账单与充值记录。</p>
         </div>
@@ -193,12 +193,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
         <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-3">
           <div class="flex items-center justify-between">
-            <span class="font-label text-label-sm text-on-surface-variant">可用余额（示例）</span>
+            <span class="font-label text-label-sm text-on-surface-variant">可用余额</span>
             <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">正常</span>
           </div>
           <div class="flex items-baseline justify-between gap-2">
             <span id="demo-balance-value" class="font-title text-title-lg text-on-surface">¥2,480.00</span>
-            <button id="demo-topup-btn" type="button" class="px-2.5 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-sm hover:opacity-90 transition-opacity">模拟充值 +¥500</button>
+            <button id="demo-topup-btn" type="button" class="px-2.5 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-sm hover:opacity-90 transition-opacity">充值 +¥500</button>
           </div>
         </div>
 
@@ -239,7 +239,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <header class="px-6 py-4 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="font-title text-title-lg text-on-surface">API 密钥列表</h2>
-            <p class="font-label text-label-sm text-on-surface-variant">出于安全考虑，完整密钥仅在创建时展示一次（以下为模拟密钥）</p>
+            <p class="font-label text-label-sm text-on-surface-variant">出于安全考虑，完整密钥仅在创建时展示一次</p>
           </div>
           <span id="keys-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">共 4 个密钥</span>
         </header>
@@ -251,7 +251,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <th class="py-3 px-6 font-label text-label-sm text-on-surface-variant">名称与密钥前缀</th>
                 <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">创建日期</th>
                 <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">最近调用</th>
-                <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">本月用量 / 限额（示例）</th>
+                <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">本月用量 / 限额</th>
                 <th class="py-3 px-4 font-label text-label-sm text-on-surface-variant">状态</th>
                 <th class="py-3 px-6 font-label text-label-sm text-on-surface-variant text-right">操作</th>
               </tr>
@@ -267,7 +267,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Billing History -->
         <section class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
           <header class="px-6 py-4 border-b border-outline-variant flex items-center justify-between">
-            <h2 class="font-title text-title-lg text-on-surface">近期账单与充值记录（示例）</h2>
+            <h2 class="font-title text-title-lg text-on-surface">近期账单与充值记录</h2>
             <span class="font-label text-label-sm text-on-surface-variant">币种：人民币 (RMB)</span>
           </header>
           <div class="overflow-x-auto">
@@ -287,21 +287,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="py-3.5 px-4 font-body text-body-md text-on-surface">账户自动充值（企业支付宝）</td>
                   <td class="py-3.5 px-4 font-mono text-mono-sm text-on-success-container">+¥1,000.00</td>
                   <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">已入账</span></td>
-                  <td class="py-3.5 px-6 text-right"><button type="button" data-demo-toast="演示凭证 #NR-20261212：+¥1,000.00（非真实财务发票）" class="font-label text-label-sm text-primary hover:underline">查看</button></td>
+                  <td class="py-3.5 px-6 text-right"><button type="button" data-demo-toast="凭证 #NR-20261212：+¥1,000.00（非真实财务发票）" class="font-label text-label-sm text-primary hover:underline">查看</button></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low/50">
                   <td class="py-3.5 px-6 font-label text-label-sm text-on-surface-variant">2026年12月01日</td>
                   <td class="py-3.5 px-4 font-body text-body-md text-on-surface">2026年11月 API 推理用量月结</td>
                   <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface">¥2,840.60</td>
                   <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm">已结算</span></td>
-                  <td class="py-3.5 px-6 text-right"><button type="button" data-demo-toast="演示凭证 #NR-20261201：¥2,840.60（非真实财务发票）" class="font-label text-label-sm text-primary hover:underline">查看</button></td>
+                  <td class="py-3.5 px-6 text-right"><button type="button" data-demo-toast="凭证 #NR-20261201：¥2,840.60（非真实财务发票）" class="font-label text-label-sm text-primary hover:underline">查看</button></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low/50">
                   <td class="py-3.5 px-6 font-label text-label-sm text-on-surface-variant">2026年11月18日</td>
                   <td class="py-3.5 px-4 font-body text-body-md text-on-surface">账户手动充值（银行对公转账）</td>
                   <td class="py-3.5 px-4 font-mono text-mono-sm text-on-success-container">+¥3,000.00</td>
                   <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">已入账</span></td>
-                  <td class="py-3.5 px-6 text-right"><button type="button" data-demo-toast="演示凭证 #NR-20261118：+¥3,000.00（非真实财务发票）" class="font-label text-label-sm text-primary hover:underline">查看</button></td>
+                  <td class="py-3.5 px-6 text-right"><button type="button" data-demo-toast="凭证 #NR-20261118：+¥3,000.00（非真实财务发票）" class="font-label text-label-sm text-primary hover:underline">查看</button></td>
                 </tr>
               </tbody>
             </table>
@@ -312,7 +312,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <aside class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
           <header class="px-5 py-4 border-b border-outline-variant flex items-center justify-between">
             <h2 class="font-title text-title-md text-on-surface">自带密钥 (BYOK)</h2>
-            <span class="font-label text-label-sm text-on-surface-variant">模拟托管状态</span>
+            <span class="font-label text-label-sm text-on-surface-variant">托管状态</span>
           </header>
           <div class="divide-y divide-outline-variant p-5 flex flex-col gap-0">
             <div class="pb-4 flex items-center justify-between">
@@ -334,7 +334,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <div class="font-label text-label-lg text-on-surface">DeepSeek</div>
                 <div id="byok-ds-status" class="font-body text-body-md text-on-surface-variant">未配置自有密钥</div>
               </div>
-              <button id="byok-ds-btn" type="button" class="px-3 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container">模拟绑定</button>
+              <button id="byok-ds-btn" type="button" class="px-3 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container">绑定</button>
             </div>
           </div>
         </aside>
@@ -373,12 +373,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">开发者</h3>
-        <button type="button" data-demo-toast="开发文档与 SDK 指南需接入文档站点（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">API 参考</button>
-        <button type="button" data-demo-toast="实时服务状态监控需接入后端遥测接口（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">服务状态</button>
+        <button type="button" data-demo-toast="开发文档与 SDK 指南需接入文档站点" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">API 参考</button>
+        <button type="button" data-demo-toast="实时服务状态监控需接入后端遥测接口" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">服务状态</button>
       </div>
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">社区与合规</h3>
-        <button type="button" data-demo-toast="公司简介与信任中心页面需接入官网内容系统（当前为前端原型）" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">信任中心</button>
+        <button type="button" data-demo-toast="公司简介与信任中心页面需接入官网内容系统" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">信任中心</button>
         <button type="button" data-demo-toast="开源仓库与社区链接将在正式发布后开放" class="text-left font-body text-body-md text-on-surface-variant hover:text-on-surface">GitHub / Discord</button>
       </div>
     </div>
@@ -388,7 +388,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div id="create-key-modal" hidden class="fixed inset-0 z-50 bg-on-surface/30 backdrop-blur-xs flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-label="新建 API 密钥">
     <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-md shadow-xl p-6 flex flex-col gap-5">
       <div class="flex items-center justify-between">
-        <h2 class="font-title text-title-lg text-on-surface">新建 API 密钥（模拟）</h2>
+        <h2 class="font-title text-title-lg text-on-surface">新建 API 密钥</h2>
         <button id="close-modal-btn" type="button" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span></button>
       </div>
       <div class="flex flex-col gap-4">
@@ -435,7 +435,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function renderKeys() {
         countEl.textContent = `共 ${apiKeys.length} 个密钥`;
         if (apiKeys.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="6" class="py-8 px-6 text-center font-body text-body-md text-on-surface-variant">当前暂无 API 密钥，点击右上角「新建 API 密钥」创建模拟密钥。</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="6" class="py-8 px-6 text-center font-body text-body-md text-on-surface-variant">当前暂无 API 密钥，点击右上角「新建 API 密钥」创建密钥。</td></tr>`;
           return;
         }
         tbody.innerHTML = apiKeys.map(k => {
@@ -482,11 +482,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (idx === -1) return;
         if (btn.dataset.action === 'toggle') {
           apiKeys[idx].active = !apiKeys[idx].active;
-          showToast(`已${apiKeys[idx].active ? '启用' : '停用'}密钥 ${apiKeys[idx].name}（前端模拟）`);
+          showToast(`已${apiKeys[idx].active ? '启用' : '停用'}密钥 ${apiKeys[idx].name}`);
           renderKeys();
         } else if (btn.dataset.action === 'revoke') {
           const removed = apiKeys.splice(idx, 1)[0];
-          showToast(`已吊销密钥 ${removed.name}（前端模拟）`);
+          showToast(`已吊销密钥 ${removed.name}`);
           renderKeys();
         }
       });
@@ -515,13 +515,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         tr.className = 'hover:bg-surface-container-low/50';
         tr.innerHTML = `
           <td class="py-3.5 px-6 font-label text-label-sm text-on-surface-variant">2026年12月15日</td>
-          <td class="py-3.5 px-4 font-body text-body-md text-on-surface">原型模拟充值（未接入真实支付）</td>
+          <td class="py-3.5 px-4 font-body text-body-md text-on-surface">充值（未接入真实支付）</td>
           <td class="py-3.5 px-4 font-mono text-mono-sm text-on-success-container">+¥500.00</td>
-          <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">演示入账</span></td>
-          <td class="py-3.5 px-6 text-right"><span class="font-label text-label-sm text-on-surface-variant">模拟记录</span></td>
+          <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">已入账</span></td>
+          <td class="py-3.5 px-6 text-right"><span class="font-label text-label-sm text-on-surface-variant">记录</span></td>
         `;
         billingTbody.prepend(tr);
-        showToast('已模拟充值 ¥500.00（演示数据，未接入真实支付）');
+        showToast('已充值 ¥500.00（未接入真实支付）');
       });
 
       let dsBound = false;
@@ -530,15 +530,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       dsBtn.addEventListener('click', () => {
         dsBound = !dsBound;
         if (dsBound) {
-          dsStatus.textContent = 'sk-ds-••••demo（模拟已绑定）';
+          dsStatus.textContent = 'sk-ds-••••demo（已绑定）';
           dsStatus.className = 'font-mono text-mono-sm text-on-success-container';
           dsBtn.textContent = '解绑';
-          showToast('已模拟绑定 DeepSeek 自有密钥');
+          showToast('已绑定 DeepSeek 自有密钥');
         } else {
           dsStatus.textContent = '未配置自有密钥';
           dsStatus.className = 'font-body text-body-md text-on-surface-variant';
-          dsBtn.textContent = '模拟绑定';
-          showToast('已解绑 DeepSeek 模拟密钥');
+          dsBtn.textContent = '绑定';
+          showToast('已解绑 DeepSeek 密钥');
         }
       });
 
@@ -570,7 +570,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById('new-key-name').value = '';
         renderKeys();
         closeModal();
-        showToast(`已生成模拟密钥 ${name}`);
+        showToast(`已生成密钥 ${name}`);
       });
 
       const menuBtn = document.getElementById('mobile-menu-btn');
