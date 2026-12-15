@@ -210,16 +210,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-wrap items-center gap-2">
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mr-1">已选模型：</span>
             <button type="button" data-model="claude" aria-pressed="true" class="model-toggle inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm transition-colors">
-              <span class="w-2 h-2 rounded-full bg-primary"></span>Claude Opus 5.5
+              <img src="https://cdn.simpleicons.org/anthropic" alt="Anthropic 官方图标" width="18" height="18" loading="lazy">Claude Opus 5.5
             </button>
             <button type="button" data-model="deepseek" aria-pressed="true" class="model-toggle inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm transition-colors">
-              <span class="w-2 h-2 rounded-full bg-success"></span>DeepSeek V4.1 Flash
+              <img src="https://cdn.simpleicons.org/deepseek" alt="DeepSeek 官方图标" width="18" height="18" loading="lazy">DeepSeek V4.1 Flash
             </button>
             <button type="button" data-model="gpt" aria-pressed="true" class="model-toggle inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm transition-colors">
-              <span class="w-2 h-2 rounded-full bg-warning"></span>GPT-6.3 Astra
+              <img src="https://openai.com/favicon.ico" alt="OpenAI 官方图标" width="18" height="18" loading="lazy">GPT-6.3 Astra
             </button>
             <button type="button" data-model="gemini" aria-pressed="false" class="model-toggle inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors">
-              <span class="w-2 h-2 rounded-full bg-outline"></span>Gemini 4 Neon
+              <img src="https://cdn.simpleicons.org/googlegemini" alt="Gemini 官方图标" width="18" height="18" loading="lazy">Gemini 4 Neon
             </button>
           </div>
 
@@ -294,8 +294,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           total: '1.84s',
           tps: '98 tok/s',
           outTokens: 192,
-          inRate: 21.60,
-          outRate: 108.00,
+          inRate: 4.32,
+          outRate: 21.60,
           responses: {
             code: `export function createRateLimiter(capacity: number, refillPerSec: number) {
   let tokens = capacity;
@@ -333,8 +333,8 @@ GROUP BY o.id;`,
           total: '0.91s',
           tps: '184 tok/s',
           outTokens: 148,
-          inRate: 1.00,
-          outRate: 2.00,
+          inRate: 0.30,
+          outRate: 1.20,
           responses: {
             code: `class TokenBucket {
   private tokens: number;
@@ -369,8 +369,8 @@ GROUP BY o.id;`,
           total: '1.45s',
           tps: '126 tok/s',
           outTokens: 176,
-          inRate: 18.00,
-          outRate: 72.00,
+          inRate: 8.64,
+          outRate: 43.20,
           responses: {
             code: `export class BurstLimiter {
   private allowance: number;
@@ -410,8 +410,8 @@ GROUP BY ro.id;`,
           total: '1.28s',
           tps: '142 tok/s',
           outTokens: 162,
-          inRate: 9.00,
-          outRate: 36.00,
+          inRate: 3.24,
+          outRate: 16.20,
           responses: {
             code: `export const createBucket = (maxBurst: number, ratePerSec: number) => {
   let available = maxBurst;
