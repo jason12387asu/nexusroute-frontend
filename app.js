@@ -1,6 +1,6 @@
 import {marks,icons} from './marks.js'
 import {config} from './config.js'
-import {reference,reviewed,estimate,mergePricing} from './catalog.js'
+import {defaultBasisPoints,reference,reviewed,estimate,mergePricing} from './catalog.js'
 
 
 const $=s=>document.querySelector(s)
@@ -14,7 +14,7 @@ const params=new URLSearchParams(location.search)
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('che.'+k))??d}catch{return d}}
 const save=(k,v)=>{try{localStorage.setItem('che.'+k,JSON.stringify(v))}catch{}}
 let yuan=read('yuan',true),fav=new Set(read('favorites',[])),models=reference,ready=false,notice='服务筹备中',timer
-const codeUrl=config.mode==='live'?config.gateway+'/v1':'https://api.example.com/v1'
+const codeUrl=config.mode==='service'?location.origin+'/v1':config.mode==='live'?config.gateway+'/v1':'https://api.example.com/v1'
 const money=n=>Number.isFinite(n)?(yuan?'¥':'$')+(n*(yuan?config.cny:1)).toLocaleString('en-US',{maximumFractionDigits:8,minimumFractionDigits:2}):'—'
 const get=id=>models.find(m=>m.id===id)
 const url=(where,m)=>paths[where]+(m?'?model='+encodeURIComponent(m.id):'')
@@ -30,7 +30,7 @@ const details=m=>`<a class="modelLink" href="${url('detail',m)}">${mark(m)}<span
 const chips=m=>`<div class="chips">${m.tags.map(t=>`<span>${t}</span>`).join('')}</div>`
 const options=(m,list=models)=>list.map(x=>`<option value="${x.id}" ${x===m?'selected':''}>${x.name}${x.live?' · 已接入':''}</option>`).join('')
 const intro=(title,desc,action='')=>`<div class="intro row"><div><h1>${title}</h1><p>${desc}</p></div>${action}</div>`
-const hint=()=>`<p class="hint">目标价按官网标准文本价的 15% 估算，尚未开售。网关价仅适用于已接入的默认分组，实际以账单为准。${yuan?'参考换算 1 USD ≈ '+config.cny+' CNY。':''} <a href="${paths.prices}#rules">计价说明 ↗</a></p>`
+const hint=()=>`<p class="hint">目标价仅供预算，已接入模型按网关价结算。具体折扣见模型详情。${yuan?'参考换算 1 USD ≈ '+config.cny+' CNY。':''} <a href="${paths.prices}#rules">计价说明 ↗</a></p>`
 const copy=(s,label='')=>`<button class="copy" aria-label="复制${label||'内容'}" data-copy="${esc(s)}">${i('copy',16)}${label}</button>`
 const action=(route,label,type='btn')=>`<button class="${type}" data-account="${route}">${label}</button>`
 const tabs=Object.entries(names).map(([k,t])=>`<a href="${paths[k]}" class="${(page==='detail'?'models':page)===k?'active':''}">${t}</a>`).join('')
@@ -47,9 +47,9 @@ function card(m){
 function grid(list){return `<div class="grid">${list.map(card).join('')}</div>`}
 function home(){
   return `<section class="hero"><div class="wrap">
-    <div class="art" aria-hidden="true"><img src="/gateway.png" width="1536" height="1024" alt="" fetchpriority="high"></div>
+    <div class="art" aria-hidden="true"><img src="/gateway.webp" width="1536" height="1024" alt="" fetchpriority="high"></div>
     <div class="headline"><h1>一个 API，<br>连接主流模型。</h1>
-    <p>统一的 OpenAI 兼容接口。<br>从选择模型到估算费用，一目了然。</p>
+    <p>统一的 OpenAI 兼容接口。<br>目标价为官网标准价的 ${(publicInfo?.bp??defaultBasisPoints)/1000} 折。</p>
     <div class="buttons">${button(paths.models,'探索模型','blue',null)}${button(paths.docs,'接入文档','plain','chevron-right')}</div></div>
   </div></section>
   <section class="wrap section"><div class="row heading"><h2>精选模型</h2><a href="${paths.models}">查看全部 ${i('chevron-right',16)}</a></div><div class="spotlight">${grid(models.slice(0,6))}</div>${hint()}</section>
@@ -97,12 +97,12 @@ function updateCost(){
 const source=m=>m.source?`<a class="text" href="${m.source}" target="_blank" rel="noopener">官网定价 ${i('arrow-up-right',14)}</a>`:'—'
 function pricing(){
   return `<section class="wrap page">${intro('透明定价','按 Token 用量计费。每个模型的输入和输出单独计算。')}
-  <div class="pricing"><div><span class="eyebrow">${i('coins',16)} 目标定价</span><h2>官网标准价的 <em>1.5 折</em></h2><p>用 15% 的官网单价估算预算。未接入模型仅作规划参考，实际接入后以网关公布的分组价格为准。</p><a href="#rates" class="text">查看模型单价 ↓</a></div>${calc(selected())}</div>
+  <div class="pricing"><div><span class="eyebrow">${i('coins',16)} 目标定价</span><h2>官网标准价的 <em>${(publicInfo?.bp??defaultBasisPoints)/1000} 折</em></h2><p>每 100 美元官网用量，目标费用 ${((publicInfo?.bp??defaultBasisPoints)/100).toFixed(2)} 美元。未接入模型仅作参考，已接入模型按下表实际单价结算。</p><a href="#rates" class="text">查看模型单价 ↓</a></div>${calc(selected())}</div>
   <div class="row heading" id="rates"><h2>模型单价</h2>${moneySwitch()}</div>
-  <p>每百万文本 Token · ${yuan?'人民币参考价，1 USD ≈ '+config.cny+' CNY':'美元'} · 官网数据核对于 ${reviewed}</p>
+  <p>每百万文本 Token · ${yuan?'人民币参考价，1 USD ≈ '+config.cny+' CNY':'美元'} · 基准数据 ${reviewed}${publicInfo?.check?' · 上次检查 '+new Date(publicInfo.check).toLocaleString():''}</p>
   <div class="table"><table><thead><tr><th>模型</th><th>官网输入 / 输出</th><th>车叔叔输入 / 输出</th><th>价格类型</th><th>来源</th></tr></thead>
-  <tbody>${models.map(m=>`<tr><td>${details(m)}</td><td>${m.official?.map(money).join(' / ')||'—'}</td><td class="price">${m.price?.map(money).join(' / ')||'查看网关'}</td><td>${status(m)}</td><td>${source(m)}</td></tr>`).join('')}</tbody></table></div>
-  <h2 id="rules">计价说明</h2>${[['用量如何计费？','输入和输出分别乘以相应单价，合计后除以一百万。按多次请求的总用量估算，不包含缓存、工具、图片、音视频和长上下文附加费用。'],['为什么实际价格可能不同？','每个模型详情页都标明了参考价格适用的条件。厂商可能调整时段、地区与上下文档位。网关的分组倍率和充值汇率也可能变化，请以账户实际结算为准。'],['怎样充值与查看账单？','服务开放后，在控制台的钱包中查看可用方式并充值，在用量日志中核对每次请求。未开放的渠道无法收款。']].map(([q,a])=>`<details><summary>${q}${i('chevron-down')}</summary><p>${a}</p></details>`).join('')}</section>`
+  <tbody>${models.map(m=>`<tr><td>${details(m)}</td><td>${m.official?.map(money).join(' / ')||'—'}</td><td class="price">${m.price?.map(money).join(' / ')||'查看网关'}</td><td>${status(m)}</td><td>${source(m)}${m.rate?' <small>'+(m.rate.origin.startsWith('catalog:')?reviewed:new Date(m.rate.time).toLocaleDateString())+'</small>':''}</td></tr>`).join('')}</tbody></table></div>
+  <div class="callout"><h3>套餐与充值</h3>${publicInfo?.plans.map(p=>`<p>${esc(p.title)} · ${money(p.cost/1e6)} / 额度 ${money(p.credits/1e6)}</p>`).join('')||'<p>暂无已发布套餐。</p>'}${action('wallet','查看钱包')}</div><h2 id="rules">计价说明</h2>${[['用量如何计费？','输入和输出分别乘以相应单价，合计后除以一百万。按多次请求的总用量估算，不包含缓存、工具、图片、音视频和长上下文附加费用。'],['为什么实际价格可能不同？','每个模型详情页都标明了参考价格适用的条件。厂商可能调整时段、地区与上下文档位。网关的分组倍率和充值汇率也可能变化，请以账户实际结算为准。'],['怎样充值与查看账单？','服务开放后，在控制台的钱包中查看可用方式并充值，在用量日志中核对每次请求。未开放的渠道无法收款。']].map(([q,a])=>`<details><summary>${q}${i('chevron-down')}</summary><p>${a}</p></details>`).join('')}</section>`
 }
 let language='cURL',snippet
 function code(m){
@@ -139,6 +139,12 @@ function sample(m){
   <pre><code>${esc(code(m)).replace(/(&quot;.*?&quot;)/g,'<span>$1</span>')}</code></pre></div>
   <p class="hint">${!m.live?'仅供预览 · 该模型尚未接入，请勿发送密钥。':''}${language==='cURL'?'Bash / zsh':language==='Python'?'依赖 pip install openai':'依赖 npm install openai，使用 .mjs 文件'} · 在服务端设置 CHE_API_KEY。</p></div>`
 }
+function rateInfo(m){
+  if(!m.rate)return ''
+  const r=m.rate
+  const extra=[['cached','缓存 / 百万'],['image','图片 / 张'],['audio','音频 / 分'],['video','视频 / 秒']].filter(([k])=>r.sale[k]!=null)
+  return '核价 '+(r.origin.startsWith('catalog:')?reviewed:new Date(r.time).toLocaleString())+' · 目标折扣 '+r.bp/100+'%。'+extra.map(([k,t])=>t+' '+money(r.sale[k]/1e6)).join(' · ')
+}
 function detail(){
   const key=params.get('model')
   const slug=key?.split('/').pop().replace(/^deepseek-v4.1-flash$/,'deepseek-flash')
@@ -147,12 +153,12 @@ function detail(){
   document.title=m.name+' · 车叔叔 API'
   return `<section class="wrap page"><a class="text" href="${paths.models}">${i('arrow-left')} 模型广场</a>
   <div class="intro row"><div><div class="modelLink">${mark(m)}<h1>${m.name}</h1>${favBtn(m)}</div><p>${m.description}</p>${chips(m)}</div>
-  <div class="buttons">${button(url('compare',m),'加入对比','','scale')}${action('keys','使用模型','btn blue')}</div></div>
+  <div class="buttons">${action('playground','在线对话')}${button(url('compare',m),'加入对比','','scale')}${action('keys','使用模型','btn blue')}</div></div>
   <div class="duo"><div class="panel"><h3>模型信息</h3>
   ${[['厂商',m.provider],['模型 ID',`${m.id} ${copy(m.id)}`],['上下文',m.context],['接入状态',m.live?'网关已列出':'待接入']].map(([l,r])=>`<div class="row line"><span>${l}</span><b>${r}</b></div>`).join('')}</div>
   <div class="panel"><div class="row"><h3>每百万 Token</h3>${moneySwitch()}</div>
   <div class="row line"><span>${status(m)} · 输入 / 输出</span><b class="price">${m.price?.map(money).join(' / ')||'查看网关'}</b></div>
-  <div class="row line">${source(m)}<b>${m.official?.map(money).join(' / ')||'—'}</b></div><p class="hint">${m.scope||'以网关为准'}。${m.live?'':'目标价仅供估算，尚未开售。'}</p></div></div>
+  <div class="row line">${source(m)}<b>${m.official?.map(money).join(' / ')||'—'}</b></div><p class="hint">${m.scope||'以网关为准'}。${rateInfo(m)}${m.live?'':'目标价仅供估算，尚未开售。'}</p></div></div>
   <div class="row heading"><h2>请求示例</h2>${button(url('prices',m),'估算成本','','calculator')}</div>${sample(m)}${hint()}</section>`
 }
 let pair
@@ -229,7 +235,7 @@ document.addEventListener('click',async e=>{
   }
   if(d.lang){language=d.lang;$('#sample').outerHTML=sample(snippet)}
   if('money'in d){yuan=!yuan;save('yuan',yuan);render()}
-  if(d.account)openAccount(d.account)
+  if(d.account){ if(guard)guard(d.account);else if(config.mode==='service')toast('正在连接账户服务');else openAccount(d.account) }
   if(d.auth)openAccount(destination,d.auth)
   if(d.fav){
     if(fav.has(d.fav))fav.delete(d.fav);else fav.add(d.fav)
@@ -245,6 +251,7 @@ document.addEventListener('click',async e=>{
   }
 })
 const services={dashboard:'开发者控制台',wallet:'余额与充值',keys:'API 密钥',playground:'模型实验室','usage-logs':'用量与消费',profile:'个人设置'}
+let guard,publicInfo
 let destination='dashboard'
 function openAccount(route,mode=route==='sign-up'?'register':'login'){
   destination=Object.hasOwn(services,route)?route:'dashboard'
@@ -268,6 +275,29 @@ function openAccount(route,mode=route==='sign-up'?'register':'login'){
 
 chrome()
 render()
+function update(info){
+  publicInfo=info
+  const rates=new Map(info.models.map(m=>[m.id,m]))
+  const pairOf=r=>[r.input/1e6,r.output/1e6]
+  models=reference.map(m=>{
+    const r=rates.get(m.id)
+    return !r?m:{...m,official:pairOf(r.official),price:pairOf(r.sale),live:r.live,source:r.source,rate:r}
+  }).sort((a,b)=>Number(b.live)-Number(a.live))
+  ready=models.some(m=>m.live)
+  if(pair)pair=pair.map(m=>get(m.id))
+  if($('.blocks')||$('main form'))return
+  if($('#docModel'))params.set('model',$('#docModel').value)
+  const active=document.activeElement?.id
+  render()
+  if(active)document.getElementById(active)?.focus()
+  let bar=$('#announcement')
+  if(!bar){bar=document.createElement('div');bar.id='announcement';$('header').after(bar)}
+  bar.textContent=info.notice
+}
+if(config.mode==='service'){
+  const {install}=await import('./account.js')
+  guard=install({$,modal,dialog,esc,i,money,toast,paths,update})
+}
 if(config.mode==='live'){
   const load=async path=>{
     const r=await fetch(config.bridge+'/'+path,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)})
@@ -290,3 +320,14 @@ if(config.mode==='live'){
 
 
 
+
+if(page==='home'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let frame
+  addEventListener('scroll',()=>{
+    if(frame)return
+    frame=requestAnimationFrame(()=>{
+      frame=0
+      if($('.art')&&scrollY<900)$('.art').style.translate='0 '+Math.min(26,scrollY*.06)+'px'
+    })
+  },{passive:true})
+}
