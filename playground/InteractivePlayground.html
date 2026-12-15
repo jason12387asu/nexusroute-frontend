@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NexusRoute — 模型对比实验室</title>
+  <title>车叔叔 API — 模型对比实验室</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -119,7 +119,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <circle cx="14" cy="14" r="2.5" fill="#FFFFFF"></circle>
             <path d="M19.5 14H22.5M5.5 14H8.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
           </svg>
-          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-tight">nexusroute</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-tight">车叔叔</span>
         </a>
 
         <a href="../models/ModelsCatalog.html" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-outline transition-colors">
@@ -247,9 +247,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="col-span-2 md:col-span-1 flex flex-col gap-3">
         <a href="../home/NexusRouteHome.html" class="flex items-center gap-2">
           <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#6D28D9"></rect><circle cx="14" cy="14" r="3" fill="#FFFFFF"></circle></svg>
-          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">nexusroute</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">车叔叔</span>
         </a>
-        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">© 2026 NexusRoute</p>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">© 2026 车叔叔 API</p>
       </div>
       <div class="flex flex-col gap-2.5">
         <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">产品服务</h3>
@@ -320,7 +320,7 @@ JOIN line_items li ON li.order_id = o.id
 WHERE o.created_at >= NOW() - INTERVAL '30 days'
 GROUP BY o.id;`,
             json: `{
-  "company_name": "NexusRoute AI",
+  "company_name": "车叔叔 API AI",
   "funding_round": "Series B",
   "lead_investor": "Horizon Ventures"
 }`
@@ -356,7 +356,7 @@ INNER JOIN line_items li ON li.order_id = o.id
 WHERE o.created_at >= CURRENT_DATE - INTERVAL '30 days'
 GROUP BY o.id;`,
             json: `{
-  "company_name": "NexusRoute AI",
+  "company_name": "车叔叔 API AI",
   "funding_round": "B 轮",
   "lead_investor": "Horizon Ventures"
 }`
@@ -397,7 +397,7 @@ FROM recent_orders ro
 JOIN line_items li ON li.order_id = ro.id
 GROUP BY ro.id;`,
             json: `{
-  "company_name": "NexusRoute AI",
+  "company_name": "车叔叔 API AI",
   "funding_round": "Series B",
   "lead_investor": "Horizon Ventures"
 }`
@@ -432,7 +432,7 @@ JOIN line_items li ON li.order_id = o.id
 WHERE o.created_at >= NOW() - INTERVAL '30 days'
 GROUP BY o.id;`,
             json: `{
-  "company_name": "NexusRoute AI",
+  "company_name": "车叔叔 API AI",
   "funding_round": "Series B",
   "lead_investor": "Horizon Ventures"
 }`
