@@ -120,6 +120,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .route-pulse { animation: none; }
     }
   </style>
+<style>
+@keyframes csPulse{0%{box-shadow:0 0 0 0 rgba(5,150,105,.45)}70%{box-shadow:0 0 0 7px rgba(5,150,105,0)}100%{box-shadow:0 0 0 0 rgba(5,150,105,0)}}
+@keyframes csWave{0%,100%{opacity:.55;transform:scaleY(.82)}50%{opacity:1;transform:scaleY(1)}}
+.cs-dot{animation:csPulse 1.8s ease-out infinite}
+.cs-bar{transform-origin:bottom;animation:csWave 2.4s ease-in-out infinite;transition:background-color .6s}
+</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
 
@@ -241,14 +247,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <section class="py-10 border-b border-outline-variant/60">
       <div class="max-w-6xl mx-auto px-page-margin">
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 items-center gap-8 text-on-surface-variant">
-          <div class="flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2L18 10L10 18L2 10L10 2Z"></path></svg><span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">Veloce</span></div>
-          <div class="flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="3" width="6" height="6" rx="1"></rect><rect x="10" y="3" width="6" height="6" rx="1"></rect><rect x="6" y="11" width="6" height="6" rx="1"></rect></svg><span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">Strata</span></div>
-          <div class="flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><circle cx="10" cy="10" r="3" fill="#FFFFFF"></circle></svg><span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">Kinetix</span></div>
-          <div class="flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 10C2 5.58 5.58 2 10 2V18C5.58 18 2 14.42 2 10Z"></path><path d="M12 2H18V18H12V2Z" opacity="0.5"></path></svg><span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">Quanta</span></div>
-          <div class="flex items-center justify-center gap-2"><span data-design-text-token="title-lg" class="font-title text-title-lg font-bold tracking-tight">orbital</span></div>
-          <div class="flex items-center justify-center gap-2"><span data-design-text-token="title-lg" class="font-title text-title-lg font-bold tracking-tight">aether</span></div>
-          <div class="flex items-center justify-center gap-2"><span data-design-text-token="title-lg" class="font-title text-title-lg font-bold tracking-widest uppercase">HELIOS</span></div>
-          <div class="flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><polygon points="10,2 18,17 2,17"></polygon></svg><span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">Synapse</span></div>
+          <div class="flex items-center justify-center gap-2"><img src="https://openai.com/favicon.ico" alt="OpenAI 官方图标" width="20" height="20" loading="lazy"><span class="font-title text-title-md tracking-tight">OpenAI</span></div>
+          <div class="flex items-center justify-center gap-2"><img src="https://cdn.simpleicons.org/anthropic" alt="Anthropic 官方图标" width="20" height="20" loading="lazy"><span class="font-title text-title-md tracking-tight">Anthropic</span></div>
+          <div class="flex items-center justify-center gap-2"><img src="https://cdn.simpleicons.org/googlegemini" alt="Gemini 官方图标" width="20" height="20" loading="lazy"><span class="font-title text-title-md tracking-tight">Gemini</span></div>
+          <div class="flex items-center justify-center gap-2"><img src="https://cdn.simpleicons.org/deepseek" alt="DeepSeek 官方图标" width="20" height="20" loading="lazy"><span class="font-title text-title-md tracking-tight">DeepSeek</span></div>
+          <div class="flex items-center justify-center gap-2"><img src="https://cdn.simpleicons.org/qwen" alt="Qwen 官方图标" width="20" height="20" loading="lazy"><span class="font-title text-title-md tracking-tight">Qwen</span></div>
+          <div class="flex items-center justify-center gap-2"><img src="https://cdn.simpleicons.org/meta" alt="Meta 官方图标" width="20" height="20" loading="lazy"><span class="font-title text-title-md tracking-tight">Meta</span></div>
+          <div class="flex items-center justify-center gap-2"><img src="https://cdn.simpleicons.org/x" alt="xAI 官方图标" width="20" height="20" loading="lazy"><span class="font-title text-title-md tracking-tight">xAI</span></div>
+          <div class="flex items-center justify-center gap-2"><img src="https://cdn.simpleicons.org/mistralai" alt="Mistral 官方图标" width="20" height="20" loading="lazy"><span class="font-title text-title-md tracking-tight">Mistral</span></div>
         </div>
       </div>
     </section>
@@ -468,7 +474,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
               <div class="flex flex-wrap items-center gap-5">
                 <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span>Claude Opus 5.5</span>
-                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-success"></span>GPT-6.1 Sol</span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="cs-dot w-2 h-2 rounded-full bg-success"></span>GPT-6.1 Sol</span>
                 <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-warning"></span>Gemini 4 Argon</span>
                 <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-error"></span>其他模型</span>
               </div>
@@ -906,11 +912,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         uptimeContainer.innerHTML = providers.map(p => {
           const bars = Array.from({ length: 32 }, (_, i) => {
             const isDown = p.outages.includes(i);
-            return `<span class="h-4 rounded-sm ${isDown ? 'bg-error' : 'bg-success/80'}" title="${p.name}: ${isDown ? '触发限流或异常' : '运行正常'}"></span>`;
+            return `<span class="cs-bar h-4 rounded-sm ${isDown ? 'bg-error' : 'bg-success/80'}" style="animation-delay:${(i%16)*0.12}s" title="${p.name}: ${isDown ? '触发限流或异常' : '运行正常'}"></span>`;
           }).join('');
           return `
             <div class="flex flex-col gap-1.5">
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-success"></span><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">${p.name}</span></div>
+              <div class="flex items-center gap-2"><span class="cs-dot w-2 h-2 rounded-full bg-success"></span><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">${p.name}</span></div>
               <div class="grid gap-1" style="grid-template-columns: repeat(32, minmax(0, 1fr));">${bars}</div>
             </div>
           `;
@@ -919,10 +925,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const nexusBar = document.getElementById('nexus-uptime-bar');
       if (nexusBar) {
         nexusBar.innerHTML = Array.from({ length: 32 }, () =>
-          `<span class="h-4 rounded-sm bg-success" title="车叔叔 API: 自动故障转移保障 100% 连续可用"></span>`
+          `<span class="cs-bar h-4 rounded-sm bg-success" title="车叔叔 API: 自动故障转移保障 100% 连续可用"></span>`
         ).join('');
       }
 
+
+      setInterval(() => {
+        document.querySelectorAll('#uptime-matrix .grid').forEach(grid => {
+          const bars = grid.children;
+          for (let i = 0; i < bars.length - 1; i++) {
+            bars[i].className = bars[i + 1].className;
+          }
+          const last = bars[bars.length - 1];
+          const down = Math.random() < 0.08;
+          last.className = `cs-bar h-4 rounded-sm ${down ? 'bg-error' : 'bg-success/80'}`;
+        });
+      }, 2200);
       const usageCanvas = document.getElementById('usage-chart-canvas');
       if (usageCanvas) {
         const uctx = usageCanvas.getContext('2d');
