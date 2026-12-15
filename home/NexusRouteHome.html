@@ -859,6 +859,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       };
 
       const grid = document.getElementById('model-cards-grid');
+
+      function officialIcon(slug) {
+        const vendor = slug.split('/')[0];
+        const icons = {
+          'openai': 'https://openai.com/favicon.ico',
+          'anthropic': 'https://cdn.simpleicons.org/anthropic',
+          'google': 'https://cdn.simpleicons.org/googlegemini',
+          'deepseek': 'https://cdn.simpleicons.org/deepseek',
+          'qwen': 'https://cdn.simpleicons.org/qwen',
+          'alibaba': 'https://cdn.simpleicons.org/qwen',
+          'zhipu': 'https://www.google.com/s2/favicons?domain=zhipuai.cn&sz=64',
+          'moonshotai': 'https://cdn.simpleicons.org/kimi',
+          'kuaishou': 'https://cdn.simpleicons.org/kuaishou',
+          'bytedance': 'https://cdn.simpleicons.org/bytedance',
+          'elevenlabs': 'https://cdn.simpleicons.org/elevenlabs',
+          'suno': 'https://cdn.simpleicons.org/suno',
+          'microsoft': 'https://www.google.com/s2/favicons?domain=microsoft.com&sz=64',
+          'black-forest': 'https://www.google.com/s2/favicons?domain=blackforestlabs.ai&sz=64',
+          'midjourney': 'https://www.google.com/s2/favicons?domain=midjourney.com&sz=64',
+          'cartesia': 'https://www.google.com/s2/favicons?domain=cartesia.ai&sz=64',
+          'voyageai': 'https://www.google.com/s2/favicons?domain=voyageai.com&sz=64',
+          'cohere': 'https://www.google.com/s2/favicons?domain=cohere.com&sz=64',
+          'baai': 'https://www.google.com/s2/favicons?domain=baai.ac.cn&sz=64',
+          'jina': 'https://jina.ai/favicon.ico',
+          'mixedbread': 'https://www.google.com/s2/favicons?domain=mixedbread.com&sz=64',
+          'zeroentropy': 'https://www.google.com/s2/favicons?domain=zeroentropy.dev&sz=64',
+          'pixverse': 'https://www.google.com/s2/favicons?domain=pixverse.ai&sz=64',
+          'ace-music': 'https://www.google.com/s2/favicons?domain=ace-music.ai&sz=64'
+        };
+        return icons[vendor] || 'https://cdn.simpleicons.org/openai';
+      }
       function renderModels(modality) {
         const items = modelsByModality[modality] || modelsByModality.text;
         grid.innerHTML = items.map(m => `
@@ -871,7 +902,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           >
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-title-md ${m.up ? 'text-primary' : 'text-on-surface'}" aria-hidden="true">${m.icon}</span>
+                <img src="${officialIcon(m.slug)}" alt="${m.name} 官方图标" width="22" height="22" loading="lazy">
               </div>
               <div class="min-w-0">
                 <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">${m.name}</h3>
