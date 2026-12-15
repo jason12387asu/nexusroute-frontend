@@ -219,11 +219,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
         <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
           <span class="font-label text-label-sm text-on-surface-variant">输入价格</span>
-          <span class="font-title text-title-lg text-on-surface">¥28.80 <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span></span>
+          <span class="font-title text-title-lg text-on-surface">本站 ¥4.32 <span class="line-through text-on-surface-variant text-body-md">官方 ¥28.80</span> <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span></span>
         </div>
         <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
           <span class="font-label text-label-sm text-on-surface-variant">输出价格</span>
-          <span class="font-title text-title-lg text-on-surface">¥144.00 <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span></span>
+          <span class="font-title text-title-lg text-on-surface">本站 ¥21.60 <span class="line-through text-on-surface-variant text-body-md">官方 ¥144.00</span> <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span></span>
         </div>
         <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
           <span class="font-label text-label-sm text-on-surface-variant">上下文窗口</span>
@@ -398,8 +398,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         const metricVals = document.querySelectorAll('main section.grid .font-title.text-title-lg');
         if (metricVals.length >= 4) {
-          metricVals[0].innerHTML = `${activeModel.inPrice} <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span>`;
-          metricVals[1].innerHTML = `${activeModel.outPrice} <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span>`;
+          metricVals[0].innerHTML = `本站 ¥${(parseFloat(activeModel.inPrice.slice(1))*0.15).toFixed(2)} <span class="line-through text-on-surface-variant text-body-md">官方 ${activeModel.inPrice}</span> <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span>`;
+          metricVals[1].innerHTML = `本站 ¥${(parseFloat(activeModel.outPrice.slice(1))*0.15).toFixed(2)} <span class="line-through text-on-surface-variant text-body-md">官方 ${activeModel.outPrice}</span> <span class="font-body text-body-md text-on-surface-variant">/ 1M Tokens</span>`;
           metricVals[2].textContent = activeModel.ctx;
           metricVals[3].textContent = activeModel.tps;
         }
