@@ -369,7 +369,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">10%</span>
                 </div>
                 <div class="flex items-center justify-between gap-3 py-1">
-                  <div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">auto_awesome</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Gemini 3.8 Flash</span></div>
+                  <div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">auto_awesome</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Gemini 4 Hydrogen</span></div>
                   <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">25%</span>
                 </div>
                 <div class="flex items-center justify-between gap-3 py-1">
@@ -474,8 +474,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
               <div class="flex flex-wrap items-center gap-5">
                 <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span>Claude Opus 5.5</span>
-                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="cs-dot w-2 h-2 rounded-full bg-success"></span>GPT-6.1 Sol</span>
-                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-warning"></span>Gemini 4 Argon</span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="cs-dot w-2 h-2 rounded-full bg-success"></span>GPT-6.2 Sol</span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-warning"></span>Gemini 4 Carbon</span>
                 <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-error"></span>其他模型</span>
               </div>
 
@@ -801,11 +801,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const modelsByModality = {
         text: [
-          { name: 'DeepSeek V4.1 Flash 1017', slug: 'deepseek/deepseek-v4.1-flash-1017', vol: '92.7T', delta: '+11%', up: true, icon: 'bolt' },
-          { name: 'GLM 5.3 Flash', slug: 'z-ai/glm-5.3-flash', vol: '15.5T', delta: '+13%', up: true, icon: 'memory' },
-          { name: 'DeepSeek V4.1 Flash', slug: 'deepseek/deepseek-v4.1-flash', vol: '13.6T', delta: '-4%', up: false, icon: 'bolt' },
+          { name: 'DeepSeek V4.1 Flash 1214', slug: 'deepseek/deepseek-v4.1-flash-1214', vol: '92.7T', delta: '+11%', up: true, icon: 'bolt' },
+          { name: 'GLM-5.4', slug: 'zhipu/glm-5.4', vol: '15.5T', delta: '+13%', up: true, icon: 'memory' },
+          { name: 'Claude Fable 5.2', slug: 'anthropic/claude-fable-5.2', vol: '13.6T', delta: '-4%', up: false, icon: 'bolt' },
           { name: 'Claude Opus 5.5', slug: 'anthropic/claude-opus-5.5', vol: '12.1T', delta: '+14%', up: true, icon: 'neurology' },
-          { name: 'GPT-6 Luna', slug: 'openai/gpt-6-luna', vol: '9.6T', delta: '+16%', up: true, icon: 'adjust' },
+          { name: 'GPT-6.3 Astra', slug: 'openai/gpt-6.3-astra', vol: '9.6T', delta: '+16%', up: true, icon: 'adjust' },
           { name: 'Kimi K3.1 Pro', slug: 'moonshotai/kimi-k3.1-pro', vol: '8.9T', delta: '+67%', up: true, icon: 'lens_blur' }
         ],
         image: [
@@ -849,9 +849,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           { name: 'ZeroEntropy Rank 1', slug: 'zeroentropy/rank-1', vol: '320B', delta: '+31%', up: true, icon: 'trending_up' }
         ],
         audio: [
-          { name: 'GPT-4o Audio Realtime', slug: 'openai/gpt-4o-audio', vol: '1.8T', delta: '+21%', up: true, icon: 'headphones' },
-          { name: 'Gemini 3.8 Native Audio', slug: 'google/gemini-3.8-audio', vol: '1.1T', delta: '+17%', up: true, icon: 'hearing' },
-          { name: 'Qwen2.5 Omni 72B', slug: 'qwen/qwen-2.5-omni', vol: '740B', delta: '+29%', up: true, icon: 'equalizer' },
+          { name: 'GPT-6.3 Astra Audio', slug: 'openai/gpt-6.3-astra-audio', vol: '1.8T', delta: '+21%', up: true, icon: 'headphones' },
+          { name: 'Gemini 4 Neon Audio', slug: 'google/gemini-4-neon-audio', vol: '1.1T', delta: '+17%', up: true, icon: 'hearing' },
+          { name: 'Qwen4.5 Omni 72B', slug: 'qwen/qwen4-omni', vol: '740B', delta: '+29%', up: true, icon: 'equalizer' },
           { name: 'Kyutai Moshi 2', slug: 'kyutai/moshi-2', vol: '420B', delta: '+12%', up: true, icon: 'music_note' },
           { name: 'Suno v4.5 Studio', slug: 'suno/suno-v4.5', vol: '310B', delta: '+8%', up: true, icon: 'audio_file' },
           { name: 'Udio 2 Pro', slug: 'udio/udio-2-pro', vol: '215B', delta: '-2%', up: false, icon: 'album' }
@@ -1033,10 +1033,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const searchableModels = [
         { name: 'DeepSeek V4.1 Flash', slug: 'deepseek/deepseek-v4.1-flash', vol: '92.4T / 周' },
         { name: 'Claude Opus 5.5', slug: 'anthropic/claude-opus-5.5', vol: '12.1T / 周' },
-        { name: 'GPT-6 Luna', slug: 'openai/gpt-6-luna', vol: '9.6T / 周' },
-        { name: 'Gemini 3.8 Pro', slug: 'google/gemini-3.8-pro', vol: '8.4T / 周' },
-        { name: 'Claude Sonnet 5.2', slug: 'anthropic/claude-sonnet-5.2', vol: '7.9T / 周' },
-        { name: 'Gemini 3.8 Flash', slug: 'google/gemini-3.8-flash', vol: '6.5T / 周' }
+        { name: 'GPT-6.3 Astra', slug: 'openai/gpt-6.3-astra', vol: '9.6T / 周' },
+        { name: 'Gemini 4 Neon', slug: 'google/gemini-4-neon', vol: '8.4T / 周' },
+        { name: 'Claude Sonnet 5.5', slug: 'anthropic/claude-sonnet-5.5', vol: '7.9T / 周' },
+        { name: 'Gemini 4 Hydrogen', slug: 'google/gemini-4-hydrogen', vol: '6.5T / 周' }
       ];
 
       function renderSearchModal(query = '') {
