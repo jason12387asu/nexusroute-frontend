@@ -321,11 +321,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       ];
 
       function providerIconSvg(provider) {
-        if (provider === 'Anthropic') return '<svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 3L16 17H13.2L10 9.4L6.8 17H4L10 3Z" fill="currentColor"/></svg>';
-        if (provider === 'OpenAI') return '<svg width="18" height="18" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>';
-        if (provider === 'DeepSeek') return '<svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M11 2L4 11H10L9 18L16 9H10L11 2Z" fill="currentColor"/></svg>';
-        if (provider === 'Google') return '<svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 2L12.2 7.8L18 10L12.2 12.2L10 18L7.8 12.2L2 10L7.8 7.8L10 2Z" fill="currentColor"/></svg>';
-        return '<svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="4" y="4" width="12" height="12" rx="3" stroke="currentColor" stroke-width="2"/></svg>';
+        const icons = {
+          'OpenAI': 'https://openai.com/favicon.ico',
+          'Anthropic': 'https://cdn.simpleicons.org/anthropic',
+          'Google': 'https://cdn.simpleicons.org/googlegemini',
+          'DeepSeek': 'https://cdn.simpleicons.org/deepseek',
+          'Alibaba': 'https://cdn.simpleicons.org/qwen',
+          'xAI': 'https://cdn.simpleicons.org/x',
+          'Zhipu': 'https://www.zhipuai.cn/favicon.ico'
+        };
+        const src = icons[provider];
+        return src ? `<img src="${src}" alt="${provider} 官方图标" width="20" height="20" loading="lazy">` : '';
       }
 
       let state = { search: '', provider: 'all', cap: 'all', sort: 'score' };
